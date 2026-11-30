@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141e">
+  <meta name="description" content="A gameful reading experience based on Outer Wilds, about time, extinction, and gathering.">
+  <title>Gameful Boundary of Non-existence in Outer Wilds</title>
+  <style>
+    :root{color-scheme:dark;--bg:#10141e;--ink:#e4e8ec;--muted:#adb9c7;--accent:#a8d9d0;--border:#34404e;--header:74px;--measure:740px;--loop-progress:0;}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 28px)}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif CJK SC","Songti SC","STSong","Source Han Serif SC",serif;transition:background-color 1.4s,color .8s;line-height:1.8;}
+    body[data-phase="campfire"]{--bg:#1c1715;--ink:#f4e6d5;--muted:#c8b9a9;--accent:#edb979;--border:#514138}
+    body[data-phase="epilogue"]{--bg:#121b19;--ink:#e5eee5;--muted:#b7c8bd;--accent:#aad8ba;--border:#354b42}
+    [hidden]{display:none!important}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+    .ui,.eyebrow,.chapter-index,.chapter-heading h2,.hero h1,.clock,.footer{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .sky{position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 0%,#26374560,transparent 64%),radial-gradient(1px 1px at 24% 16%,#d9e8f5 98%,transparent),radial-gradient(1px 1px at 84% 28%,#d9e8f5 98%,transparent),radial-gradient(1px 1px at 13% 72%,#aec2df 98%,transparent),radial-gradient(1px 1px at 73% 81%,#c4e1d8 98%,transparent);background-size:auto,177px 213px,289px 321px,313px 271px,391px 259px;opacity:.45;transition:opacity 1.5s}
+    body[data-phase="campfire"] .sky{opacity:.13}body[data-phase="epilogue"] .sky{opacity:.35}
+    .topbar{position:sticky;top:0;z-index:5;min-height:var(--header);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,5vw,64px);background:var(--bg);border-bottom:1px solid var(--border);transition:background-color 1.4s;}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}.brand>a{text-decoration:none;letter-spacing:.16em;font-size:11px;font-weight:650;white-space:nowrap}.chapter-menu{position:relative}.chapter-menu summary{cursor:pointer;list-style:none;font-size:12px;color:var(--muted);white-space:nowrap}.chapter-menu summary::-webkit-details-marker{display:none}.chapter-menu summary::after{content:' +';color:var(--accent)}.chapter-menu[open] summary::after{content:' −'}
+    .chapter-menu ol{position:absolute;top:100%;left:0;width:min(330px,85vw);max-height:70vh;overflow:auto;margin:14px 0 0;padding:10px;list-style:none;border:1px solid var(--border);border-radius:8px;background:var(--bg);box-shadow:0 12px 45px #0007}.chapter-menu a{display:flex;gap:12px;align-items:baseline;padding:9px 12px;border-radius:4px;text-decoration:none;font-size:13px}.chapter-menu a:hover,.chapter-menu a[aria-current="location"]{background:#ffffff0e;color:var(--accent)}.nav-index{color:var(--muted);font:11px ui-monospace,monospace;min-width:22px}
+    .clock{display:flex;align-items:center;gap:11px;font-variant-numeric:tabular-nums;flex-shrink:0;transition:color .8s;color:var(--accent)}.clock-face{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--loop-progress)*1turn),var(--border) 0)}.clock-face::before{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--bg)}.clock-face::after{content:'';position:absolute;width:6px;height:6px;border-radius:50%;background:currentColor}.clock-text{display:grid;gap:1px;line-height:1.1}.clock-label{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}.clock time{font:600 22px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.03em}.clock-loop{font-size:10px;color:var(--muted);letter-spacing:.08em}.clock-button{padding:4px 7px;border:1px solid var(--border);border-radius:5px;background:transparent;font-size:11px;color:var(--muted)}.clock-button:hover{color:var(--ink);border-color:var(--accent)}
+    body[data-ending="true"] .clock{color:#f3ad9f}body[data-ending="true"] .clock-face{background:conic-gradient(#f3ad9f calc(var(--loop-progress)*1turn),var(--border) 0)}
+    .wrap{max-width:var(--measure);margin:auto;padding:0 24px}.hero{min-height:calc(86svh - var(--header));display:flex;flex-direction:column;justify-content:center;padding:80px 0 90px}.eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:.22em;color:var(--accent);font-weight:600;margin:0 0 18px}.hero h1{font-size:clamp(35px,7vw,63px);line-height:1.13;letter-spacing:-.045em;font-weight:620;margin:0 0 26px;max-width:720px}.hero .subtitle{font-size:17px;color:var(--muted);margin:0 0 20px}.byline{font:13px system-ui,sans-serif;color:var(--muted);letter-spacing:.04em}.intro{font-size:14px;color:var(--muted);line-height:1.9;max-width:530px;margin:28px 0 18px}.intro [lang=en]{font-family:system-ui,sans-serif;font-size:12px;display:block;margin-top:9px}.start{align-self:flex-start;display:inline-flex;gap:20px;align-items:center;padding:11px 17px;border:1px solid var(--accent);color:var(--accent);border-radius:5px;text-decoration:none;font:500 13px system-ui,sans-serif;margin-top:12px}.start:hover{background:#ffffff09}
+    .chapter{padding:clamp(68px,10vh,110px) 0 92px;border-top:1px solid var(--border);scroll-margin-top:0}.chapter-heading{margin-bottom:42px}.chapter-index{font-size:11px;color:var(--accent);letter-spacing:.18em;display:block;margin-bottom:13px}.chapter-heading h2{font-size:clamp(29px,5vw,42px);line-height:1.2;letter-spacing:-.035em;font-weight:580;margin:0;color:var(--ink)}.prose{font-size:clamp(17px,2.6vw,19px);line-height:2.02;letter-spacing:.012em;overflow-wrap:anywhere}.prose p{margin:0 0 1.18em;text-indent:2em}.prose p:last-child{margin-bottom:0}.prose .ellipsis{margin:1.5em 0;text-align:center;text-indent:0;color:var(--muted);letter-spacing:.2em}.prose .refrain{text-indent:0;margin:.5em 0;text-align:center}.prose .refrain + .refrain{margin-top:.1em}
+    #campfire{position:relative;padding-top:120px;border-top:0}#campfire::before{content:'';display:block;width:90px;height:90px;border-radius:50%;margin:0 auto 70px;background:radial-gradient(circle,#f8c680 0%,#dc8f4a66 23%,#e28b3f20 45%,transparent 70%);box-shadow:0 0 75px #db91442b}#campfire .chapter-heading{text-align:center;margin-bottom:64px}#campfire .chapter-heading h2{font-size:clamp(40px,7vw,62px)}#epilogue{padding-top:105px;padding-bottom:100px;text-align:center}#epilogue .prose{text-align:left}.footer{padding:35px 0 100px;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:12px;letter-spacing:.03em}.footer a{display:inline-block;padding:9px 16px;border:1px solid var(--border);border-radius:5px;margin:10px;color:var(--accent);text-decoration:none}.footer a:hover{border-color:var(--accent)}
+    .loop-notice{position:fixed;top:calc(var(--header) + 12px);right:clamp(16px,5vw,64px);z-index:4;padding:8px 13px;background:var(--bg);border:1px solid var(--border);color:var(--muted);font:12px system-ui,sans-serif;border-radius:5px;opacity:0;transform:translateY(-5px);transition:opacity .6s,transform .6s;pointer-events:none}.loop-notice.visible{opacity:1;transform:translateY(0)}
+    @media(max-width:520px){:root{--header:70px}.topbar{padding:10px 13px;gap:7px}.brand{gap:8px}.brand>a{font-size:10px;letter-spacing:.07em}.clock{gap:6px}.clock-face{width:27px;height:27px}.clock time{font-size:19px}.clock-button{padding:4px;font-size:10px}.clock-label{font-size:8px}.clock-loop{font-size:9px}.chapter-menu ol{left:-60px}.wrap{padding:0 21px}.hero{min-height:70svh}.chapter{padding-bottom:70px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+    @media print{body{background:white!important;color:black!important}.topbar,.sky,.loop-notice,.start,.footer{display:none!important}.hero{min-height:0;padding:20px 0}.wrap{max-width:none;padding:0}.chapter{border-top:1px solid #999;padding:24px 0;break-before:page}.chapter-heading h2,.eyebrow,.chapter-index,.hero h1,.subtitle,.byline,.intro{color:black!important}.prose{font-size:12pt;line-height:1.7}#campfire::before{display:none}#campfire,#epilogue{padding:25px 0}}
+  
+    .chapter-menu a[aria-disabled="true"]{opacity:.45;cursor:not-allowed;color:var(--muted)}
+    .chapter-menu a[aria-disabled="true"]:hover{background:transparent}
+    .nav-lock{margin-left:auto;font-size:12px;white-space:nowrap}
+    .gate{margin-top:42px;padding-top:22px;border-top:1px dashed var(--border);font:13px/1.65 system-ui,sans-serif;color:var(--muted);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+    .gate button,.resume{background:transparent;border:1px solid var(--accent);color:var(--accent);padding:11px 16px;border-radius:5px;font:500 13px/1.5 system-ui,sans-serif;text-decoration:none;text-align:left}
+    .gate button:hover,.resume:hover{background:#ffffff0b}.gate button:disabled{opacity:.45;cursor:not-allowed}
+    .resume{align-self:flex-start;margin-top:12px;cursor:pointer}.progress-note{color:var(--muted);font:12px system-ui,sans-serif;margin:12px 0 0}
+    .death-screen{position:fixed;inset:0;z-index:100;background:#0b101c;display:grid;place-content:center;text-align:center;gap:12px;color:#f1f5ff;font-family:system-ui,sans-serif;animation:death-flash 1.55s both;pointer-events:all}
+    .death-screen strong{font-size:clamp(24px,6vw,42px);font-weight:500;letter-spacing:.08em}.death-screen span{font-size:12px;letter-spacing:.16em;color:#adb9c7}
+    @keyframes death-flash{0%{background:#e7f4ff;color:#10141e}30%,100%{background:#0b101c;color:#f1f5ff}}
+    @media print{.chapter[hidden]{display:block!important}.gate,.resume,.progress-note,.death-screen{display:none!important}}
+  
+    .language-switch{flex-shrink:0;padding:4px 8px;border:1px solid var(--border);border-radius:5px;background:transparent;color:var(--accent);font:600 11px/1.6 system-ui,sans-serif;white-space:nowrap}
+    .language-switch:hover{border-color:var(--accent);background:#ffffff0b}
+    .translation-credit{font:12px/1.6 system-ui,sans-serif;color:var(--muted);margin:4px 0 0;letter-spacing:.015em}
+    .hero .byline{margin-bottom:5px}
+    html[lang="en"] body{font-family:Georgia,"Times New Roman",serif}
+    html[lang="en"] .prose{font-size:clamp(17px,2.4vw,19px);line-height:1.85;letter-spacing:0;overflow-wrap:break-word}
+    html[lang="en"] .prose p{text-indent:0;margin-bottom:1.22em}
+    html[lang="en"] .prose .refrain{margin:.5em 0}
+    html[lang="en"] .prose .ellipsis{margin:1.5em 0}
+    html,main{overflow-anchor:none}
+    @media(max-width:520px){.brand{gap:6px}.language-switch{font-size:10px;padding:3px 5px}.clock-face{display:none}.chapter-menu summary{font-size:11px}.topbar{padding-inline:10px}.chapter-menu ol{left:-65px}}
+    @media(max-width:350px){.topbar{gap:5px;padding-inline:8px}.brand{gap:5px}.brand>a{font-size:9px;letter-spacing:.04em}.clock{gap:4px}.clock time{font-size:17px}.clock-button{font-size:9px;padding:3px}.clock-label{letter-spacing:0}}
+  </style>
+</head>
+<body data-phase="intro">
+  <div class="sky" aria-hidden="true"></div>
+  <header class="topbar ui">
+    <div class="brand">
+      <a href="#top" lang="en" translate="no">OUTER WILDS</a>
+      <details class="chapter-menu" id="chapter-menu">
+        <summary id="menu-label">目录</summary>
+        <ol>
+          <li><a href="#awakening"><span class="nav-index" aria-hidden="true">01</span><span lang="en" translate="no">I. Awakening</span></a></li>
+          <li><a href="#timber-hearth"><span class="nav-index" aria-hidden="true">02</span><span lang="en" translate="no">II. Timber Hearth</span></a></li>
+          <li><a href="#first-death"><span class="nav-index" aria-hidden="true">03</span><span lang="en" translate="no">III. The First Death</span></a></li>
+          <li><a href="#time-loop"><span class="nav-index" aria-hidden="true">04</span><span lang="en" translate="no">IV. The Time Loop</span></a></li>
+          <li><a href="#dying-universe"><span class="nav-index" aria-hidden="true">05</span><span lang="en" translate="no">V. The Dying Universe</span></a></li>
+          <li><a href="#nomai"><span class="nav-index" aria-hidden="true">06</span><span lang="en" translate="no">VI. Traces of the Nomai</span></a></li>
+          <li><a href="#quantum-moon"><span class="nav-index" aria-hidden="true">07</span><span lang="en" translate="no">VII. Quantum Moon</span></a></li>
+          <li><a href="#eye"><span class="nav-index" aria-hidden="true">08</span><span lang="en" translate="no">VIII. The Eye of the Universe</span></a></li>
+          <li><a href="#stranger"><span class="nav-index" aria-hidden="true">09</span><span lang="en" translate="no">IX. The Stranger</span></a></li>
+          <li><a href="#last-loop"><span class="nav-index" aria-hidden="true">10</span><span lang="en" translate="no">X. The Last Loop</span></a></li>
+          <li><a href="#campfire"><span class="nav-index" aria-hidden="true">✦</span><span lang="en" translate="no">The Campfire</span></a></li>
+          <li><a href="#epilogue"><span class="nav-index" aria-hidden="true">∞</span><span lang="en" translate="no">14.3 Billion Years Later</span></a></li>
+        </ol>
+      </details>
+      <button class="language-switch" id="language-switch" type="button" lang="en" aria-label="Switch to English">EN</button>
+    </div>
+    <div class="clock" id="clock" hidden>
+      <div class="clock-face" aria-hidden="true"></div>
+      <div class="clock-text" translate="no">
+        <span class="clock-label" lang="en">Time remaining</span>
+        <time id="clock-value" datetime="PT22M">22:00</time>
+        <span class="clock-loop" lang="en">LOOP <span id="loop-number">01</span></span>
+      </div>
+      <button class="clock-button" id="pause" type="button" aria-pressed="false">暂停</button>
+    </div>
+  </header>
+  <div class="loop-notice" id="loop-notice" role="status" aria-live="polite" translate="no"></div>
+  <div class="death-screen" id="death-screen" hidden role="status" aria-live="assertive" translate="no"><strong>Death. Awakening.</strong><span>THE NEXT LOOP</span></div>
+  <main class="wrap" id="top">
+    <header class="hero">
+      <p class="eyebrow" lang="en" translate="no">Sad Planets · Fall 2026</p>
+      <h1 lang="en" translate="no">Gameful Boundary of Non-existence in Outer Wilds</h1>
+      <p class="byline" translate="no">Jiuzhen Deng</p>
+      <p class="translation-credit" id="translation-credit" lang="en">Original Chinese by Jiuzhen Deng · English translation by G (ChatGPT, OpenAI)</p>
+      <p class="intro" id="story-intro">这篇叙事包含《Outer Wilds》及其 DLC 的完整剧透。这里的时间以自己的尺度流动，不是现实时间。每一轮结束时，你会回到起点，但已解锁的章节不会消失。读到章节末尾，才能解锁下一章。</p>
+      <a class="start" href="#awakening"><span id="start-label">开始阅读</span> <span aria-hidden="true">↓</span></a>
+      <button class="resume" id="resume" type="button" hidden>继续探索</button>
+      <p class="progress-note" id="progress-note" aria-live="polite"></p>
+      <noscript>请启用 JavaScript，以体验时间循环和章节解锁。</noscript>
+    </header>
+    <article aria-label="Outer Wilds creative playthrough">
+    <section class="chapter timed" id="awakening" aria-labelledby="heading-awakening">
+      <header class="chapter-heading">
+        <span class="chapter-index" aria-hidden="true">01</span>
+        <h2 id="heading-awakening" lang="en" translate="no">I. Awakening</h2>
+      </header>
+      <div class="prose" data-language="zh" lang="zh-Hans">
+        <p>我深吸了一口气，睁开双眼，发现自己正躺在户外。一颗夜明珠般的星球发出了莹绿色的光芒。我还未来得及搞清自己从哪里来，要到哪里去，就被远处莹绿色的夜明珠以及其他的蓝色光亮吸引了注意力。好像一场被点燃的、星球火焰式的烟花，而这烟花的花瓣却又在静默地扩散向了宇宙更远的地方。</p>
+        <p>“嘿，你在看什么？准备好驾驶那台大美人儿一飞冲天了吗？”</p>
+        <p>我循着声音望过去，眼前竟是一位长着四只眼睛、通体湖蓝色、拥有精灵般双耳的鱼人。他正悠闲地烤着棉花糖，好像和我是老熟人儿似的。</p>
+        <p>也许这是我的一个梦？只是这时我才注意到，这梦境之中的一花一木、每一声夏夜里蝉鸣般的微韵，眼前篝火堆的尘星跳动、微风拂过树叶的沙响，都真实无比。甚至面前火苗葳蕤的温度都被我的皮肤如实回馈给了大脑。</p>
+        <p>我的皮肤？我低头看向自己的身体，竟也是这副湖蓝色的模样。</p>
+        <p>我是在做一个成为鱼人的梦，或者，我穿越到了异世界，转生成了鱼人？不论是哪种情况，我都明显感觉到我对这具蓝色的身体的具身感。</p>
+        <p>看来我是无法回到现实，继续思考 Sad Planets 的期末作业了。那么，就让我用这成倍的眼睛好好品味这场梦吧。说不定在梦醒之后，我便有了期末作业的灵感了。</p>
+        <p class="ellipsis">……</p>
+        <p>我在这堆篝火前站立了足足一分钟，竟然什么都没有发生。甚至就连我想对眼前的鱼人发起的对话进行回应，也不知该如何发声。这时我发现，除了左顾右盼，我好像还能走路。</p>
+        <p>于是我走近了眼前坐着不断烤棉花糖的鱼人，仿佛我的大腿都要贴到他的脸上。</p>
+        <p>然后，我的眼前居然弹出了这位对棉花糖如此执着的鱼人的名字：Slate，以及一个对话框。文字的排版就像互动小说一样，我可以选择几个既定的回应。</p>
+        <p>“一直环绕着 Giant’s Deep的那颗卫星好像崩了。”我说。</p>
+        <p>Slate面不改色地看着我，甚至连嘴都未曾张开过。只是我听到、看到了对话框上的文字：“我这个修飞船的懂什么？”</p>
+        <p>“那你说我即将驾驶的那台飞船，修好了？”</p>
+        <p>“当然，至少在它坏之前，我敢打保票。总之，你先去天文台找 Hornfels 拿到发射密码，然后再回来，我们可都还想和你告别呢。”</p>
+        <p>这……难道是所谓的任务指引？</p>
+      </div>
+      <div class="prose" data-language="en" lang="en" hidden>
+        <p>I took a deep breath and opened my eyes to find myself lying outdoors. A planet, like a luminous pearl in the night, glowed an iridescent green. Before I could work out where I had come from or where I was going, my attention was caught by that distant green pearl and the blue lights beside it. It was as though a planet-sized firework had been set alight, its fiery petals spreading silently into the farther reaches of the universe.</p>
+        <p>“Hey, what are you looking at? Ready to take that beauty up into the sky?”</p>
+        <p>I turned toward the voice. Before me sat a lake-blue fish person with four eyes and elf-like ears, leisurely roasting marshmallows as though we were old friends.</p>
+        <p>Perhaps I was dreaming? Only then did I notice how impossibly real everything in this dream felt: every flower and tree, every faint chirp reminiscent of cicadas on a summer night, the sparks dancing above the campfire, the rustling of leaves in the breeze. Even the warmth of the flourishing flames was faithfully relayed to my brain through my skin.</p>
+        <p>My skin? I looked down at my body. It, too, was lake-blue.</p>
+        <p>Was I dreaming of being a fish person, or had I been transported to another world and reincarnated as one? Either way, I felt a distinct sense of embodiment in this blue body.</p>
+        <p>Apparently, I wasn't going back to reality to work on my Sad Planets final anytime soon. Well, let me savor this dream with twice as many eyes. Perhaps by the time I wake up, I'll have found some inspiration for my final project.</p>
+        <p class="ellipsis">…</p>
+        <p>I stood before the campfire for a whole minute, and absolutely nothing happened. I didn't even know how to speak in response to the fish person who had addressed me. Then I realized that, besides looking around, I seemed to be able to walk.</p>
+        <p>So I approached the fish person, still seated and roasting marshmallows, until my thigh was practically in their face.</p>
+        <p>And then, to my surprise, the name of this marshmallow devotee popped up before my eyes: Slate, along with a dialogue box. The text was laid out like an interactive novel, with a few predetermined responses for me to choose from.</p>
+        <p>“That satellite orbiting Giant’s Deep seems to have blown apart,” I said.</p>
+        <p>Slate looked at me without batting an eye, without so much as opening their mouth. All I heard—or rather, saw—were the words in the dialogue box: “What would I know? I fix spaceships.”</p>
+        <p>“So the spaceship I'm about to fly is fixed?”</p>
+        <p>“Of course. I can vouch for it, at least until it breaks. Anyway, go find Hornfels at the observatory and get the launch codes, then come back. We all still want to say goodbye, you know.”</p>
+        <p>Was this… what they call a quest prompt?</p>
+      </div>
+    </section>
+
+    <section class="chapter timed" id="timber-hearth" aria-labelledby="heading-timber-hearth" hidden>
+      <header class="chapter-heading">
+        <span class="chapter-index" aria-hidden="true">02</span>
+        <h2 id="heading-timber-hearth" lang="en" translate="no">II. Timber Hearth</h2>
+      </header>
+      <div class="prose" data-language="zh" lang="zh-Hans">
+        <p>我再次仔细审视四周，发现除了离我最近的通往飞船的升降梯之外，还有一条可以向上走的小径，于是我沿着小径向上走去。</p>
+        <p>眼前站着一位瘦小的鱼人，戴着一副圆圆的护目镜，像上个世纪的飞行员一样。</p>
+        <p>我发现我也可以和他对话。他叫 Mica，提议我看看我的飞行水平，让我试试他的飞船模型。</p>
+        <p>不是吧，我刚会走路。</p>
+        <p>不过，我还是选择用旁边摆着的飞船模型试试。毕竟这个夺了这具湖蓝色鱼人身体主人舍的可是个夕阳红操作玩家。真在太空发现自己不会驾驶飞船，还不知道会怎么样呢。</p>
+        <p>我操控了飞行模型，好像我的全身心都倾注在操纵它的向上了。然而，没几秒钟，它便坠落了。</p>
+        <p>罢了，也许真正所谓的“大美人儿”飞船操作会有所不同吧。</p>
+        <p>我一边继续向前走，一边在心里试着把刚刚无法操控好飞船这一令人羞耻的经历抹去，一边又在心里默默抱怨居然和Mica客套一句谢谢的选项都没有。也好，对于一个超级内向的人来说，不必去想这种话术也挺好的。我逐渐感受到所谓的游戏“Magic Circle”这种仅仅需要按照游戏规定的那些法则，而不必考虑现实的复杂，是件多么有魅力又单纯的体验。</p>
+        <p>这时，我又碰到一个瘦高的鱼人，叫 Porphy，说等我回来的时候，要和Gossan一起喝酒庆祝。我不记得我回答了什么，就继续和坐在一旁的鱼人 Spinel 对话。也不记得他具体说了什么，只知道他也祝我好运。</p>
+        <p>这时我抬头望向天空，发现天边已破晓，炽热如白色电灯泡般的太阳从远处缓缓升起。</p>
+        <p>我继续向前走，看到了一位衣服上尽是补丁的鱼人Marl。这位Marl也给了我同样的祝福，只是我不是这具身体原主人的鱼人，无从感慨这些“村民的美意”。</p>
+        <p>我继续往前走，又看到了一位等着我的鱼人Gneiss。她告诉我，如果在宇宙航行中遇到其他旅行家，要提醒他们好好保养自己的乐器。</p>
+        <p>我继续向前走，听着潺潺的流水声逐渐清晰起来，洗去了黑夜里转生成新手鱼人飞行员时，那些对未知的恐惧感。</p>
+        <p>眼前赫然浮现了一座小木屋，台阶上坐着个叫作 Tephra 的小鱼人。他邀请我和他以及Galena 一起玩捉迷藏。我拒绝了。我早就对捉迷藏这种游戏没兴趣了。小时候大人经常给我讲，有玩捉迷藏的小孩把自己锁在柜子里，结果把自己憋死的惨剧。我可不想让小鱼人重蹈覆辙。</p>
+        <p>再往前走，我碰到了一个叫Gossan的鱼人。个子不高，好像也是个宇航员，不然谁会戴着一个屏蔽掉面容的头盔呢？他问我第一次飞行紧张吗。我明知他关心的是这具鱼人身体的主人，却不禁为前辈的过问而感动。他说，我紧张与否，只有天地知道。</p>
+        <p>继续向前走，我走进了一座天文台，这是我们这个探险组织的起点。第一眼看到的就是一个名为 Outer Wilds Ventures 的探险组织的介绍。然后，我看到了一张合照，合照上有4位鱼人，像是神像一样被供着。虽然我并不认识他们，对我来说眼前浮现的介绍他们的文字也没什么意义。但他们似乎都是先于我离开这个小小的星球，前往宇宙探险的前辈。原来，这不是一个政府组织，也不是一个像 NASA 那样拥有庞大经费与设备的机构，而是一群怀着对宇宙探索的好奇心的鱼人自己组建的。为了满足这种好奇心，他们用木材、金属，以及一些不知道从哪里找来的零部件建造了飞船，就像人类一样期盼着上天与太阳肩并肩，并已然在他们的月球上插上了一面属于我们，Hearthian的旗帜。</p>
+        <p>看着这个草台班子一般的探险队完成的宏大叙事，我感动归感动，心里其实在默默祈祷，即将带我上天的“大美人儿”飞船可千万别是木头做的。</p>
+        <p>然后我在这里见到了 Hal。他正站在一座巨大的石像旁边。石像看起来与我们并非同一种生物。它有三只眼睛，以及一些类似角状的装饰物。Hal 告诉我，这是曾经生活在这个太阳系中的另一个文明，Nomai，留下的东西。我还在展厅中看到了一些古老的 Nomai 的遗物。据说，他们曾经遍布这个太阳系，却不知为何突然消失了。Hal还给了我一个由先辈大量在宇宙里的科考才刚刚得以打造出来的Nomai语言翻译器。我这次就要是作为第一位带着这个翻译器的鱼人，上天去揭开Nomai这个远古文明在Solar System里活动的神秘面纱。</p>
+        <p>在博物馆的二楼，有一块似乎会随着观察者视线移动而改变位置的石头。我在这里了解到，原来所谓的 Quantum Object 会在无人观察时，出现在它所有可能出现的位置中的某一个地方。当我再次观察它时，它的位置才被确定下来。我试着闭了一下眼睛。不对，我并不能控制这四只眼睛闭上。于是我转过身，又转了回来，发现石头果然不在原来的位置了。然后，我终于在天文台最高处碰到了 Hornfels，拿到了发射飞船的密码。</p>
+        <p>回到楼下时，那座三只眼睛的 Nomai 石像突然转向了我。不知道是因为我的错觉，还是因为别的什么原因，它的眼睛突然散发出了紫色而又诡异的光芒，好像在邀请我和它共享信息。我刚刚在这个世界的一幕幕瞬间从我眼前浮现，也浮现在雕像的眼前。望着我眼前的景象，我的意识仿佛在被它一同牵引。</p>
+        <p>再次恢复意识时，我依旧站在博物馆里。我把刚刚发生的事情告诉了 Hal。他表现得比我还要惊讶：毕竟，这是这座石像被发现以来，第一次望向我们的鱼人文明。</p>
+      </div>
+      <div class="prose" data-language="en" lang="en" hidden>
+        <p>I took another careful look around. Besides the elevator to the spaceship, which was right next to me, there was a little path leading uphill. So I followed it.</p>
+        <p>Ahead stood a small, slender fish person wearing a pair of round goggles, like a pilot from the last century.</p>
+        <p>I found that I could talk to them, too. Their name was Mica, and they suggested I try flying their model spaceship to see how good a pilot I was.</p>
+        <p>Seriously? I'd only just learned how to walk.</p>
+        <p>Still, I decided to give the model spaceship beside us a try. After all, the person who had commandeered this lake-blue body was a gamer with the reflexes of a retiree. Who knew what would happen if I only discovered I couldn't fly a spaceship once I was actually in space?</p>
+        <p>I took control of the model, pouring every ounce of my concentration into getting it off the ground. Within seconds, it crashed.</p>
+        <p>Oh well. Perhaps that actual spaceship, the so-called “beauty,” would handle differently.</p>
+        <p>As I walked on, I tried to erase the humiliating memory of my failed flight, while silently complaining that there wasn't even an option to give Mica a polite thank-you. Perhaps that was just as well: for a painfully introverted person, not having to think up such social niceties was rather nice. I was beginning to feel the charm and simplicity of the so-called “Magic Circle” of a game, an experience in which I only had to abide by the rules laid out for me, without having to contend with the complexities of real life.</p>
+        <p>I then met a tall, lanky fish person named Porphy, who said we should celebrate with a drink with Gossan when I returned. I can't remember what I said in reply. I moved on to talk to Spinel, another fish person sitting nearby. I can't recall exactly what they said either, only that they wished me luck.</p>
+        <p>When I looked up, dawn had already broken. The sun, incandescent as a white light bulb, was slowly rising in the distance.</p>
+        <p>I walked on and met Marl, a fish person whose clothes were covered in patches. Marl wished me well, too. But since I wasn't the original owner of this body, I didn't quite know how to appreciate these gestures of village goodwill.</p>
+        <p>Further up the path, another fish person was waiting for me: Gneiss. They told me that if I met any of the other travelers out in space, I should remind them to take good care of their instruments.</p>
+        <p>As I continued, the murmuring of running water grew clearer, washing away the fear of the unknown that had accompanied my nocturnal reincarnation as a rookie fish-person pilot.</p>
+        <p>A little wooden house suddenly came into view. On its steps sat a young fish person named Tephra, who invited me to play hide-and-seek with them and Galena. I declined. I'd lost interest in hide-and-seek long ago. When I was little, grown-ups used to tell me tragic stories of children who locked themselves in cupboards while playing hide-and-seek and suffocated. I wasn't about to let these little fish meet the same fate.</p>
+        <p>Further along, I met a fish person named Gossan. Not particularly tall, they seemed to be an astronaut, too—why else would anyone wear a helmet that concealed their face? They asked whether I was nervous about my first flight. I knew their concern was really for the owner of this body, yet I couldn't help being moved by the solicitude of a senior traveler. They said only heaven and earth knew whether I was nervous.</p>
+        <p>Walking on, I entered an observatory, the birthplace of our expeditionary organization. The first thing I saw was an introduction to a group called Outer Wilds Ventures. Then I came across a group photograph: four fish people enshrined almost like deities. I didn't recognize any of them, and the text introducing them that appeared before me meant little to me. Yet they all seemed to be predecessors who had ventured away from this tiny planet to explore the cosmos before I did. As it turned out, this wasn't a government agency or an institution with the vast funding and equipment of NASA. It was founded by a handful of fish people curious about the universe. To satisfy that curiosity, they built spaceships out of timber, metal, and spare parts from who knows where. Like humans, they dreamed of soaring high enough to stand shoulder to shoulder with the sun. They had even planted a flag of our own, a Hearthian flag, on their moon.</p>
+        <p>I was admittedly moved by the grand story this ragtag expedition had brought into being. At the same time, I was silently praying that the “beauty” about to take me into space wasn't made of wood.</p>
+        <p>Here I met Hal, who stood beside an enormous stone statue. The figure didn't seem to be of our species: it had three eyes and what looked like horn-like adornments. Hal told me it was a relic of another civilization that had once inhabited this solar system, the Nomai. In the museum I saw other ancient Nomai artifacts. Apparently, they had once been scattered throughout the solar system, but had suddenly vanished for reasons unknown. Hal also gave me a Nomai-language Translator, only recently made possible by the extensive fieldwork of earlier travelers. I was about to become the first fish person to carry this Translator into space and unveil the mysteries of that ancient civilization's activities in the Solar System.</p>
+        <p>On the second floor of the museum was a rock that seemed to change position with the movement of its observer's gaze. Here I learned that a Quantum Object, when unobserved, could appear in any one of its possible locations. Only when I observed it again would its position be determined. I tried closing my eyes. Wait, I couldn't make these four eyes close. So I turned around and back again, and sure enough, the rock was no longer where it had been. Finally, at the highest point of the observatory, I met Hornfels and received the launch codes.</p>
+        <p>As I went back downstairs, the three-eyed Nomai statue suddenly turned toward me. Whether it was a trick of my perception or something else, its eyes began to emit an eerie purple glow, as though inviting me to share information with it. One moment after another from my brief time in this world flashed before my eyes, and before the eyes of the statue. Watching these images, I felt as though my consciousness were being drawn along with them.</p>
+        <p>When I came to, I was still standing in the museum. I told Hal what had just happened. They seemed even more astonished than I was: this was, after all, the first time the statue had looked upon our fish-person civilization since its discovery.</p>
+      </div>
+    </section>
+
+    <section class="chapter timed" id="first-death" aria-labelledby="heading-first-death" hidden>
+      <header class="chapter-heading">
+        <span class="chapter-index" aria-hidden="true">03</span>
+        <h2 id="heading-first-death" lang="en" translate="no">III. The First Death</h2>
+      </header>
+      <div class="prose" data-language="zh" lang="zh-Hans">
+        <p>我走出天文台，又听着瀑布的水声，沿着来时的小路回到篝火堆旁，从这里输入密码，走上了升降台。直到这时，我才看到了属于我的那台大型飞船。飞船的构造是木板和金属的组合，有一种荒原朋克、旧时代的美感。但是说实话，我不禁对于我要驾驶这个像是木桶和铁桶组合的玩意儿的未来感到担忧。</p>
+        <p>我坐上了驾驶位，环顾四周，好在内饰看起来还算完善，有个操控屏幕，也能让我轻而易举地起飞。飞起来之后，我看到了整颗 Timber Hearth，小小的绿地、树林，还有环绕在它周围的月球。原来我刚刚走了那么久的路，不过是这个星球表面上的一处小小的凹陷。</p>
+        <p>我打开了地图。一瞬间，我感觉自己的尺度被缩小了。整个太阳系中的行星都在沿着各自的轨道运动着。而我，作为刚刚从 Timber Hearth 上脱离出来的一个小小的点，也有了自己的运动轨迹。</p>
+        <p>去 Timber Hearth 的月球 Attlerock 看看吧。毕竟，它离我最近。我试着将飞船降落在它的表面。在这里，我遇到了在篝火旁的 Esker，一位独自居住在月球上的鱼人。与刚才生活在村子里的鱼人相比，他似乎有更多的时间去观察其他星球。他旁边摆放着一张摇椅，好像随时都在等待着和他一起烤棉花糖的客人。然而，我更好奇为什么月球上会有树，而且是单单围绕着Esker的几棵孤木。Esker说，作为鱼人，当然可以随地种树给自己提供氧气啦。</p>
+        <p>Esker还科普说，偶尔他会使用 Signalscope 听听分散在各个星球上的其他宇航员演奏的音乐。我也试着将我的Signalscope对准天空。奇怪的是，这些来自不同星球的音乐，好像是来自同一天籁的不同旋律。</p>
+        <p>正当我从月球上离开，准备去其他星球探索时，背后的太阳吸引了我的注意。它逐渐变得像一颗从冰霜里取出的、正在融化的红色冰球。中心被强光照得变成了纯白色，而四周好像着火了一般。我不知为何突然涌起了一种不祥的预感。</p>
+        <p>耳边播放着，或者更准确地说，是我脑中回响着，一段平静而又令人不安的 BGM。我眼睁睁看着，直到远处的太阳重新幻化成一个边界模糊的球体，像一场规模无比巨大的烟花。蓝白色的火焰向宇宙中扩散，直到白色的光芒吞噬了整个世界。刚刚在村子里的人们，也都埋没在这一场烟花的绽放之中。我试着驾驶飞船向远处逃跑，却也很快被冰蓝色的光芒吞噬。</p>
+        <p>也许我就要下线回去写作业了……</p>
+        <p>我深吸了一口气，耳边还回放着火焰与树叶摩擦的声音。睁开眼，发现我竟然又躺在了眼前熟悉的篝火堆旁。Slate 依旧坐在那里聚精会神地烤着棉花糖。远处莹绿色的夜明珠旁边，依旧是一场小小的紫色烟花。</p>
+        <p>我试着向 Slate 讲述我刚刚的经历，然而，他好像并不知道刚刚发生了什么。</p>
+        <p>或许，又是一场梦。或许，我遇到了鬼打墙。但我清楚，我刚刚所经历的一切都是真实的，因为我这次没有花时间与路上的鱼人们打招呼，甚至没有再次前往天文台，却依旧记得飞船的发射密码。</p>
+      </div>
+      <div class="prose" data-language="en" lang="en" hidden>
+        <p>I left the observatory and followed the path back to the campfire, listening once again to the waterfall. I entered the launch codes and stepped onto the elevator. Only then did I see my full-sized spaceship. It was a combination of planks and metal, with the beauty of some bygone wasteland-punk era. But I couldn't help feeling apprehensive about my future at the helm of what looked like a cross between a wooden barrel and a metal drum.</p>
+        <p>I settled into the pilot's seat and looked around. Thankfully, the interior seemed fairly well equipped, complete with a control display, and I managed to lift off with surprising ease. Once airborne, I saw Timber Hearth in its entirety: its little patches of green, its woods, its orbiting moon. All that walking I'd done had taken place in nothing more than a tiny depression on the planet's surface.</p>
+        <p>I opened the map. In an instant, I felt my own scale shrink. All the planets of the solar system were moving along their respective orbits. And I, a tiny dot newly detached from Timber Hearth, now had a trajectory of my own.</p>
+        <p>Why not visit Timber Hearth's moon, the Attlerock? It was the closest place, after all. I tried landing on its surface. Beside a campfire I met Esker, a fish person living alone on the moon. Compared with the fish people in the village, Esker seemed to have more time to observe the other planets. There was a rocking chair beside them, as though they were always waiting for a guest to come roast marshmallows. What intrigued me more, though, was why there were trees on the moon—just a few solitary trees around Esker. Esker explained that, as fish people, we could of course plant trees wherever we liked to supply ourselves with oxygen.</p>
+        <p>Esker also explained that they sometimes used a Signalscope to listen to the music played by the other astronauts scattered across the planets. I pointed my own Signalscope at the sky. Strangely, the music from those different planets sounded like different melodies within a single celestial harmony.</p>
+        <p>Just as I was leaving the moon to explore the other planets, the sun behind me caught my attention. It gradually took on the appearance of a melting red sphere of ice just taken out of the frost. Its center shone pure white, while its edges seemed to be on fire. For some reason, I was suddenly overcome by a sense of foreboding.</p>
+        <p>A quiet yet unsettling piece of background music began playing in my ears—or, more accurately, resonating in my head. I watched helplessly as the distant sun transformed into a sphere with blurred edges, like a firework on an inconceivable scale. Blue-white flames spread through the cosmos until the white light swallowed the entire world. The people I had just met in the village were engulfed in the blossoming of that firework. I tried to fly my ship away, but I, too, was soon swallowed by the icy-blue light.</p>
+        <p>Perhaps I was about to log off and go back to my homework…</p>
+        <p>I took a deep breath. The sounds of flames and rustling leaves were still echoing in my ears. I opened my eyes to find myself lying beside that familiar campfire once again. Slate was still sitting there, wholly absorbed in roasting marshmallows. Beside the luminous green pearl in the distance, the same little purple firework was going off.</p>
+        <p>I tried to tell Slate what I had just experienced, but they seemed to have no idea what had happened.</p>
+        <p>Perhaps it was another dream. Perhaps I was caught in some supernatural loop. But I knew what I had experienced was real, because this time I didn't stop to greet the fish people along the path, or even return to the observatory, and yet I still remembered the launch codes.</p>
+      </div>
+    </section>
+
+    <section class="chapter timed" id="time-loop" aria-labelledby="heading-time-loop" hidden>
+      <header class="chapter-heading">
+        <span class="chapter-index" aria-hidden="true">04</span>
+        <h2 id="heading-time-loop" lang="en" translate="no">IV. The Time Loop</h2>
+      </header>
+      <div class="prose" data-language="zh" lang="zh-Hans">
+        <p>我重新进入飞船，又一次看向太阳，发现它又恢复了原本温柔的光辉，而不是刚刚那般恐怖又刺眼的明亮。这一次，我驾驶着飞船前往了其他的星球，试着寻找这个太阳系中可能导致太阳爆炸的东西。</p>
+        <p>也许我的下线，甚至鱼人们被刚刚的强光吞噬，都是可以避免的。毕竟，如果这是一个游戏，那么刚刚的死亡应该意味着我没有完成游戏所要求的某个任务。</p>
+        <p>我在各个星球之间来回穿梭，按照Hal的说法，寻找着曾经生活在这里的 Nomai 留下的文字与遗迹，看着那些文字以螺旋状在墙壁上蔓延，攀爬。不同的螺旋又从原本的文字上生长出来，像是树枝一样。好在，我随身携带着一个可以翻译 Nomai 文字的工具——Translator，得以一句句阅读推敲。</p>
+        <p>我发现，这些文字并不完全是某种文明遗留下来的历史记录。有些文字只不过是几个Nomai 对于一个科学问题的讨论，有些是他们对彼此的调侃，有些则是一些孩子在墙壁上留下的疑问。我甚至有一种错觉，觉得我正在阅读某个网络论坛上很久以前的帖子，这些话曾经被什么人说出来，也曾经被什么人看到过，然后顺着所谓的thread继续延展着无限的好奇。只不过，我和这些文字的主人相隔着大约二十八万年的时间。</p>
+        <p>在 Giant’s Deep 上，我遇到了另一位 Outer Wilds Ventures 的宇航员——Gabbro。这颗星球几乎完全由海洋覆盖。巨大的龙卷风在海面上移动着，偶尔将整个岛屿连同岛上的东西一同抛向太空。我不禁想到范仲淹在岳阳楼记里的描写：在环境“淫雨霏霏，”“阴风怒号，浊浪排空，日星隐耀”之时，我也不禁“感极而悲。”</p>
+        <p>然而，Gabbro 却悠闲地躺在两棵树之间的吊床上，吹着长笛。我向他讲述了我被太阳的爆炸吞噬的经历。出乎意料的是，他也记得！</p>
+        <p>啊啊啊，我好感动，好像终于被肯定：这不是围绕着我的鬼打墙，一切关于无尽轮回和被吞噬的恐惧，都不是我一个人的梦。然而此刻，新的恐惧又降临在了我的心上，就像Blackwood在“The Willows”里面写到的，瑞典人和主角同样感受到森林里的黑暗很不对劲儿的时候，互相确认反而在心里烙下了森林即将惩罚他们两个入侵者的事实，一切皆非幻想。</p>
+        <p>好在，Gabbro说他也曾被那座 Nomai 的石像注视，也在死亡之后重新睁开了自己的四只眼睛，却相比于我对这件事的惊恐，以及我试图带领关心着我的大家逃离死亡的轮回，他似乎更享受这次奇怪的宇宙旅行这个心态，狠狠地安慰了我。反正还会再次醒来，不如看看每一次会发生什么。</p>
+        <p class="refrain">死亡。</p>
+        <p class="refrain">醒来。</p>
+        <p class="refrain">死亡。</p>
+        <p class="refrain">醒来。</p>
+        <p class="ellipsis">……</p>
+        <p>好吧，我不想看看每一次会发生什么了。太阳的灼烧已经令我麻木，无尽的轮回让我熟悉了飞船的操作，却也让我开始无聊。尽管这具鱼人的身体对我来说十分具身，但我开始思考，如果我还无法回到现实完成Sad Planets的期末作业怎么办。在这深空之中，我只是一只小鱼人。我无数次地和带着头盔的Gossan，做飞船模型的Mica，博学多才的Hal他们进行对话，甚至也和Tephra和Galena这两个小鱼人玩儿了捉迷藏，也和Slate吃了22分钟的烤棉花糖，却仍然不知道什么时候能和Porphy完成等我归来与Gossan喝酒的约定。每一个鱼人都如此真实，这份真实来自的是他们祝福我一路顺风的真诚。然而，不论我路上顺风还是逆风，终将回到这Timber Hearth篝火前的起点。我渐渐爱上了鱼人，他们也为这具身体的主人感到Timber Hearth上大家的美好，却没有一位鱼人记得我们在这无数22分钟里面的经历。我去探险是为了谁？我去和Gneiss保证说我会让所有沿途的旅行家保养他们的乐器又有何意义？如果我的时间与空间终将毁灭，谁来见证我，还是这具鱼人身体所做的一切？</p>
+        <p>正当我迷茫惆怅之际，我想到，那一次，我在这个世界中遇到了一个可以与我分享死亡经历与回归的人。我试图回到 Giant’s Deep，再次去找Gabbro，寻求情感上的共鸣与安慰。可惜的是，我可以选择进行的对话不会刷新，我无法从他经历的轮回中看到他新的思考。当我再次离开Giant’s Deep 时，我仍然不知道该如何阻止太阳爆炸，或者是阻止由于我的操作导致这具鱼人身体的死亡触发的，带着一众鱼人一起的轮回。我好像The Wall里面的女主，只不过她被困在了一个空间上的隐形墙里，而我，则被困在了一个每次从我睁开眼睛，到太阳的光芒吞噬掉我，之间都相隔着大约22分钟的时间上的隐形墙里。</p>
+        <p class="refrain">死亡。</p>
+        <p class="refrain">醒来。</p>
+        <p class="refrain">死亡。</p>
+        <p class="refrain">醒来。</p>
+        <p class="ellipsis">……</p>
+        <p>又是无数的轮回，我也渐渐习惯了在睁开双眼时，深吸一口气。这一次次喘息似乎帮助我理解了Gabbro的淡定：死亡已经成为我继续探索这个世界的一种方式，而对死亡的麻木则让我无所畏惧地向宇宙扩散我的好奇心。我在这个世界中积累的并不是物质，毕竟我无法把上一次轮回中找到的物品带到下一次轮回，我的飞船也不会因为我不断的探索而从木桶铁桶的拼接变成像人类那样充满工业感的火箭。除了 Ship Log，以及我对于这个世界的记忆，一切都会回到最开始的篝火堆和执着于吃烤棉花糖的Slate。对于这个世界来说，什么都没有发生。对于我来说，却已经发生了太多。</p>
+      </div>
+      <div class="prose" data-language="en" lang="en" hidden>
+        <p>I boarded my spaceship again and looked toward the sun. Its original, gentle radiance had returned, nothing like the terrifying, blinding brightness of a moment ago. This time I flew to other planets, looking for something in the solar system that might have caused the sun to explode.</p>
+        <p>Perhaps my being logged out, and even the fish people being swallowed by that intense light, could be prevented. After all, if this was a game, my death must have meant that I had failed to complete some required objective.</p>
+        <p>I traveled back and forth between planets, following Hal's advice to seek out the writings and ruins left by the Nomai who had once lived here. I watched their words spread and climb across the walls in spirals, other spirals branching from the original writing like the limbs of a tree. Fortunately, I carried a tool that could translate the Nomai script—the Translator—allowing me to read and ponder it sentence by sentence.</p>
+        <p>I discovered that these writings weren't all historical records left behind by a civilization. Some were merely discussions of a scientific problem among a few Nomai, some were jokes at one another's expense, and others were questions that children had left on the walls. I almost had the illusion of reading old posts on an internet forum: words that someone had once uttered, someone else had once read, their boundless curiosity unfolding along what we call a thread. Except that I was separated from the authors of these words by some 280,000 years.</p>
+        <p>On Giant’s Deep, I met another astronaut from Outer Wilds Ventures: Gabbro. The planet was almost entirely covered by ocean. Immense tornadoes roamed its surface, occasionally flinging entire islands, together with everything upon them, into space. I couldn't help thinking of Fan Zhongyan's <em>Record of Yueyang Tower</em>: amid “endless, drizzling rain,” as “dark winds howl, turbid waves surge toward the sky, and the sun and stars conceal their radiance,” I, too, found myself “moved to the utmost depths of sorrow.”</p>
+        <p>Yet Gabbro was lying leisurely in a hammock strung between two trees, playing the flute. I told them how I had been swallowed by the exploding sun. To my astonishment, they remembered it, too!</p>
+        <p>Ahhh, I was so moved! At last, I felt vindicated: this wasn't some supernatural trap woven around me alone. The endless loops and the terror of being swallowed up weren't mine alone to dream. Yet a new fear descended upon me at that moment. As in Blackwood's <em>The Willows</em>, when the Swede and the narrator both sense something terribly wrong in the darkness of the woods, confirming each other's suspicions only impresses upon them the reality that the forest is about to punish its two intruders. None of it is imagined.</p>
+        <p>Fortunately, Gabbro told me they had also been gazed upon by a Nomai statue and had opened their four eyes again after dying. Compared with my panic and my efforts to lead everyone who cared about me out of this cycle of death, they seemed simply to be enjoying this peculiar voyage through space. Their attitude was immensely comforting. We were going to wake up again anyway; why not see what each new loop would bring?</p>
+        <p class="refrain">Death.</p>
+        <p class="refrain">Awakening.</p>
+        <p class="refrain">Death.</p>
+        <p class="refrain">Awakening.</p>
+        <p class="ellipsis">…</p>
+        <p>All right, I no longer wanted to see what every new loop would bring. The sun's burning had numbed me. The endless loops had taught me to fly my spaceship, but they had also begun to bore me. Despite how embodied I felt in this fish-person body, I was starting to wonder what would happen if I never made it back to reality to finish my Sad Planets final. Out here in deep space, I was just a little fish person. Countless times I spoke to helmeted Gossan, model-spaceship-building Mica, knowledgeable Hal, and all the others. I even played hide-and-seek with little Tephra and Galena, and spent a whole twenty-two minutes roasting marshmallows with Slate. Yet I still didn't know when I would fulfill my promise to Porphy and celebrate my return with a drink with Gossan. Every fish person felt so real, a reality born of the sincerity with which they wished me a safe journey. Yet whether my travels went smoothly or terribly wrong, I would always end up back at the same campfire on Timber Hearth. I had grown to love these fish people, who had also made the owner of this body feel the warmth of everyone back home. But not one of them remembered what we had shared across those countless twenty-two minutes. For whom was I exploring? What meaning did my promise to Gneiss—to remind the travelers along the way to care for their instruments—have? If my time and space were destined to be destroyed, who would bear witness to everything I, or rather this fish-person body, had done?</p>
+        <p>Amid my bewilderment and melancholy, I remembered that there was someone in this world who could share my experience of dying and returning. I went back to Giant’s Deep to seek out Gabbro again, hoping for emotional resonance and comfort. Unfortunately, my dialogue options didn't refresh; I had no way of learning what new thoughts Gabbro might have had in the intervening loops. When I left Giant’s Deep again, I still had no idea how to stop the sun from exploding, or how to stop the loops that the deaths of this fish-person body, caused by my own clumsy controls, seemed to drag all the other fish people into. I felt like the protagonist of <em>The Wall</em>, except that she was trapped behind an invisible wall in space, while I was trapped behind an invisible wall in time: the approximately twenty-two minutes between opening my eyes and being swallowed by the light of the sun.</p>
+        <p class="refrain">Death.</p>
+        <p class="refrain">Awakening.</p>
+        <p class="refrain">Death.</p>
+        <p class="refrain">Awakening.</p>
+        <p class="ellipsis">…</p>
+        <p>Countless loops passed again, and I grew accustomed to taking a deep breath whenever I opened my eyes. Those repeated gasps seemed to help me understand Gabbro's composure. Death had become a means of continuing my exploration of this world, and my numbness to it allowed me to extend my curiosity fearlessly into the cosmos. What I accumulated in this world wasn't material. I couldn't bring objects I found in one loop into the next, and no amount of exploration would transform my wooden-barrel-and-metal-drum contraption into the sleek industrial rocket a human might build. Apart from my Ship Log and my memories of this world, everything returned to the original campfire and Slate's unwavering devotion to marshmallows. For this world, nothing had happened. For me, so much already had.</p>
+      </div>
+    </section>
+
+    <section class="chapter timed" id="dying-universe" aria-labelledby="heading-dying-universe" hidden>
+      <header class="chapter-heading">
+        <span class="chapter-index" aria-hidden="true">05</span>
+        <h2 id="heading-dying-universe" lang="en" translate="no">V. The Dying Universe</h2>
+      </header>
+      <div class="prose" data-language="zh" lang="zh-Hans">
+        <p>在前往不同星球探索的过程中，我遇到了越来越多的鱼人。不论在哪个行星，他们总是在家乡一样的树木前架起烤棉花糖用的火堆。</p>
+        <p>在 Ember Twin 上，Chert 正坐在篝火旁，望着天空中的星星。他一边敲打着自己的鼓，一边记录着宇宙中的变化。这里的沙子正一点点地从另一颗星球 Ash Twin 流向 Ember Twin，掩埋着曾经属于 Nomai 的地下建筑。在之前的轮回中，我一直想了解这个世界的全部知识，抱着找到能逃离无尽轮回的线索的希望。因此，我也曾被这些沙子困在洞穴里，再也无法出去。而这一次，或许是我被沙子埋烦了，于是选择坐在 Chert 的旁边，看看能不能换一种轮回法。</p>
+        <p>Chert 告诉我，他在宇宙中观测到了数量异常多的 Supernova。</p>
+        <p>我也抬头看向天空。一些远处的星星变得异常明亮，好像点燃的蜡烛烧到最后那猩红得发白的最后一丝余热，然后悄无声息地消失。我本以为这些光亮不过是宇宙中的背景板，或者说是所谓的游戏贴图，只是为了让整个游戏世界看起来更真实，是为了更像宇宙而设置的某种默认装饰。然而，现在宇宙在告诉我，它们居然在变化：眼前的星光正在以肉眼可见的速度不断消亡。</p>
+        <p>等我再次和 Chert 对话时，他已经不再像刚才那样兴奋地和我分享他的观测日转星移了，因为他意识到，我们头上的日不仅在转，脚下的星也不仅在移。包罗着我们，包罗着万象的全部，也有可能正在经历着与眼前的星消云散同样的过程。我们连同这宇宙，终将变成一片虚空。</p>
+        <p>我想告诉他不用担心。毕竟，几分钟之后，我们还会再次醒来，关于死亡的一切不过是大梦一场的缥缈。但我突然意识到，再次醒过来的并不是我们，而是我。对于 Chert 来说，这也许就是他生命中最后的几分钟。这一世，我只能坐在他旁边，陪着他看着那些星星一颗颗地消失，与他分享最后对上穷碧落下黄泉的逍遥叹。</p>
+        <p class="ellipsis">……</p>
+        <p>之后的旅程里，我在 Brittle Hollow 上遇到了正在弹奏 Banjo 的 Riebeck。他告诉我，尽管他非常喜欢研究 Nomai 的历史，但他其实非常害怕太空。这颗名叫Brittle Hollow 的星球的中心是一个 Black Hole，而星球的地表正不断破碎，坠入其中。我也曾跟随着一块地表坠入 Black Hole，被抛向遥远的 White Hole 附近，就这样漂浮在宇宙之中。在我身后是几乎已经坠入宇宙的无限太阳系，在我眼前是无边无际的黑暗。</p>
+        <p>我的飞船还留在刚才的星球上。我试着利用宇航服上的推进器向太阳系的方向移动，但我的身体相对于这片以宇宙洪荒为计量单位的空间而言，实在是太渺小了。我的氧气也在一点点减少，配上这等无事可做，好像是另一种比知晓22分钟死亡循环更残酷的死亡倒计时。</p>
+        <p>这时，我打开了 Signalscope。在这片看不到尽头的黑暗之中，我还能听到 Riebeck 的Banjo。将 Signalscope 的方向稍微偏移一点，我便能听到另一个人，或者说另一条鱼的乐器。于是，我就这样，试图在虚空又宏大的宇宙中寻找一丝属于我可以消磨的时间。就这样，我在太空中漂浮着，听着这些分散在宇宙中的声音，直到下一次醒来。</p>
+        <p class="ellipsis">……</p>
+        <p>在 Nomai 建造的 Sun Station 中，我终于找到了我一直试图寻找的答案。原来，Nomai 曾经试图人为地让太阳白热，变成 Supernova，以此获取恒星爆炸的能量，从而将某些重要信息传送回22分钟之前。那么，现在发生的一切一定是 Nomai 的机器造成的吧？所以，Nomai是我所经历的一切的罪魁祸首，一定是死有余辜，哦，不，死了都不给我和我族的鱼人好过，而是要我们无数次经历我们宇宙的核心消亡所带来的疼痛和恐惧。</p>
+        <p>我继续阅读着墙壁上的文字。</p>
+        <p>他们人为引爆太阳的实验失败了。而眼前的 Nomai 设备告诉我，太阳已经到达了它自然生命的终点。没有什么东西需要被关闭。对啊，没有人需要为太阳的死亡负责，它只是老了。我透过 Sun Station 的窗户，看着眼前这颗正在燃烧的巨大星球。我所寻找的、让我陷入无尽死亡轮回的答案，终于找到了。我本以为我可以去怪谁，然后作为游戏主角，我或许可以暴打这个罪魁祸首一顿，或者来一通嘴遁输出，然后找到解决办法。然而现在，我突然不知道自己该做些什么了。如果连导致这个世界消失的罪魁祸首都不存在，那么，这个游戏究竟要我做什么？在这一次次轮回的无尽时间里，我做任何事情的意义又在哪里？</p>
+      </div>
+      <div class="prose" data-language="en" lang="en" hidden>
+        <p>As I explored different planets, I met more and more fish people. No matter which planet they were on, they always built a campfire for roasting marshmallows beside trees just like the ones back home.</p>
+        <p>On Ember Twin, Chert sat beside a campfire, gazing up at the stars. They beat their drum while recording changes in the universe. Sand was gradually flowing here from another planet, Ash Twin, burying the underground structures that had once belonged to the Nomai. In previous loops I had been determined to learn everything there was to know about this world, hoping to find a clue that might free me from the endless cycle. As a result, I had sometimes been trapped in caves by the sand, unable to get out. This time, perhaps because I was tired of being buried alive, I decided to sit beside Chert and see if I could spend a loop differently.</p>
+        <p>Chert told me they had observed an unusually large number of supernovae in the universe.</p>
+        <p>I looked up at the sky, too. Some distant stars grew extraordinarily bright, like the last scarlet, almost white-hot glimmer of a candle burning down, before disappearing without a sound. I had assumed these lights were nothing more than a cosmic backdrop, some game textures, default embellishments meant to make the game world feel more real, more like the universe. Yet now the universe was telling me that they were actually changing: the starlight before my eyes was dying out at a visibly perceptible rate.</p>
+        <p>By the time I spoke to Chert again, they were no longer so excited to share their observations of the sun and stars in motion. They had realized that the sun above us was doing more than turning, and the planets beneath our feet were doing more than moving. Everything that encompassed us and all things might be undergoing the very same process of dissolution as those vanishing stars. We, together with this universe, would eventually become an expanse of nothingness.</p>
+        <p>I wanted to tell them not to worry. After all, in a few minutes, we would wake up again, and everything about death would dissolve into the evanescence of a dream. But then I realized that it wasn't we who would wake up again. It was I. For Chert, these might be the final minutes of their life. In this lifetime, all I could do was sit beside them, watch the stars disappear one by one, and share with them one last wistful sigh for the boundless realms, from the highest heavens to the depths of the underworld.</p>
+        <p class="ellipsis">…</p>
+        <p>Later in my travels, I met Riebeck on Brittle Hollow, playing the banjo. They told me that although they loved studying Nomai history, they were actually terrified of space. At the center of the planet called Brittle Hollow was a black hole, into which the planet's surface was continually breaking apart and falling. I had once fallen into the black hole with a piece of the surface and been flung out near a distant white hole, left floating in the cosmos. Behind me was the solar system, that once immeasurably vast place now almost swallowed by the immensity of space; before me, darkness without end.</p>
+        <p>My spaceship was still on the planet I had fallen from. I tried using the thrusters on my spacesuit to move toward the solar system, but my body was so infinitesimal against a space measured in the vastness of the cosmos. My oxygen was gradually running out, and with nothing else to do, it felt like another countdown to death, more cruel than knowing I was trapped in a twenty-two-minute cycle.</p>
+        <p>Then I turned on my Signalscope. In this seemingly endless darkness, I could still hear Riebeck's banjo. Turning the Signalscope slightly, I could hear another person's instrument—or rather, another fish's. And so I tried to find a sliver of time that was mine to while away within this immense, empty universe. I floated in space, listening to those sounds scattered throughout the cosmos, until I woke up again.</p>
+        <p class="ellipsis">…</p>
+        <p>At the Sun Station built by the Nomai, I finally found the answer I had been searching for. The Nomai had once attempted to induce a supernova, harnessing the energy of an exploding star to send certain important information back twenty-two minutes in time. So surely everything happening now had been caused by a Nomai machine? The Nomai must be the culprits behind everything I'd endured. They had surely gotten what they deserved—no, even in death they wouldn't leave me or my fellow fish people in peace, making us experience, over and over, the pain and terror of the demise of the very heart of our universe.</p>
+        <p>I continued reading the words on the wall.</p>
+        <p>Their experiment to induce a supernova had failed. The Nomai equipment before me was telling me that the sun had reached the natural end of its life. There was nothing to switch off. Of course. No one was responsible for the death of the sun. It had simply grown old. Through a window in the Sun Station, I looked at the enormous burning sphere before me. At last I had the answer I had been seeking, the reason I was trapped in an endless cycle of death. I'd thought there would be someone to blame, someone I could beat to a pulp as the game's protagonist, or talk into submission with some heroic speech, before finding a solution. But now I suddenly had no idea what to do. If there wasn't even a culprit responsible for the disappearance of this world, what exactly did this game want from me? In the endless time of these recurring loops, what meaning was there in anything I did?</p>
+      </div>
+    </section>
+
+    <section class="chapter timed" id="nomai" aria-labelledby="heading-nomai" hidden>
+      <header class="chapter-heading">
+        <span class="chapter-index" aria-hidden="true">06</span>
+        <h2 id="heading-nomai" lang="en" translate="no">VI. Traces of the Nomai</h2>
+      </header>
+      <div class="prose" data-language="zh" lang="zh-Hans">
+        <p>在另一次轮回中，我决定去探索那颗一直围绕着太阳运行的彗星——Interloper。我从彗星冰层的裂缝中进入了它的内部。在这里，我发现了几具 Nomai 的尸体，以及他们留下来的最后的研究记录。</p>
+        <p>原来，这颗彗星内部曾经储存着大量的 Ghost Matter。当它的核心破裂时，Ghost Matter 瞬间扩散到了整个太阳系。这些曾经在不同星球上研究、探讨着彼此发现的 Nomai，甚至没有来得及向彼此道别，就永远地倒在了太阳系的各个角落。我想起了在其他星球上看到过的那些 Nomai的骨骼。有些依靠在一起，有些还停留在他们曾经操作的设备旁边，有些则留在了宇宙飞船里。一瞬间，我想到了所谓的庞贝古城。宏大文明和个人叙事的毁灭往往只是一些天不时地、不利人不和造成的瞬间。没有人准备好如何贮备自己的文明或者吊唁种族的灭绝，甚至至少现在看来，如“Bloom, or the Flower of the Desert”里面诗人Giacomo Leopardi所言，神明不会惋惜Nomai的遭遇，我这种过客纵然感慨万千，也不会感同身受Nomai所经历的，在命运的推动之下的无力感。</p>
+        <p>之前，我只是把Nomai一族当作游戏世界中用于讲述历史的媒介或者推进主线的道具，纯纯的工具人。然而，在我读过了这么多属于他们的文字之后，我已经确信，他们不是我所想的罪魁祸首，或者说他们是让我轮回的祸首，却无罪，因为他们曾经为了这项实验在Timber Hearth开采矿石的时候，会特意避开那群生活在水中的四眼生物。而这些四眼生物，就是我们鱼人尚未进化的祖先。</p>
+        <p>我知道他们的名字，知道他们曾经为什么事情争论过，也知道他们有多执着于某些实验能成功。我甚至知道，有些 Nomai 在自己的文明尚未消亡之前，就已经开始为下一代留下关于这个宇宙的知识。虽然他们的文明遭遇无妄之灾，一切看似功亏一篑，但是我能够从其中的一些文字中辨认出他们和我一样，和所有的鱼人一样，活生生的人情味儿。我所拥有的这具鱼人的身体，也是他们曾经观察过的这个世界的一部分。我突然意识到，我对于 Nomai 的探索，并不是在寻找一个完全陌生的文明，而是在了解一个我从未见过、却已经与我的存在产生28万年甚至更久的联系的文明。我想告诉他们，那些曾经被他们保护过的生活在水中的鱼群，如今已经驾驶着自己建造的飞船，开始探索宇宙了。</p>
+      </div>
+      <div class="prose" data-language="en" lang="en" hidden>
+        <p>In another loop, I decided to explore the comet that kept orbiting the sun—the Interloper. I entered through a crack in its icy surface. Inside, I found several Nomai bodies and the last records of their research.</p>
+        <p>The comet, it turned out, had contained a tremendous quantity of Ghost Matter. When its core ruptured, Ghost Matter spread across the entire solar system in an instant. Those Nomai who had been conducting research on different planets and discussing their discoveries with one another had fallen forever in every corner of the solar system, without even having time to say goodbye. I thought of the Nomai skeletons I had seen on other planets: some leaning against one another, some still beside the equipment they had been operating, others left inside their spacecraft. In an instant, the ancient city of Pompeii came to mind. The destruction of grand civilizations and individual narratives often comes down to a single moment when heaven, earth, and human affairs all conspire against them. No one is prepared to preserve their own civilization or mourn the extinction of their own species. And at least as it seemed to me now, as the poet Giacomo Leopardi suggests in <em>Bloom, or the Flower of the Desert</em>, the gods would not lament the fate of the Nomai. However deeply moved I might be as a passing visitor, I could never truly share the helplessness they had experienced in the grip of fate.</p>
+        <p>Previously, I had regarded the Nomai as little more than a means of telling the history of the game world, or a device for advancing the main story—characters whose sole purpose was to serve the plot. Yet after reading so many of their words, I was convinced they weren't the villains I had imagined. Or rather, they might have been responsible for my time loops, but they were not guilty. When they mined Timber Hearth for ore for their experiment, they had deliberately avoided the four-eyed creatures living in the water. And those four-eyed creatures were the still unevolved ancestors of us fish people.</p>
+        <p>I knew their names. I knew what they had argued about and how desperately they had wanted certain experiments to succeed. I even knew that some Nomai had begun leaving knowledge of the universe for future generations long before their own civilization vanished. Although their civilization had met with undeserved disaster and all their efforts seemed to have come to nothing, I could recognize in some of their words the warmth of living people, just like me and all the fish people. The fish-person body I inhabited was also part of the world they had once observed. I suddenly realized that my exploration of the Nomai wasn't a search for an entirely unfamiliar civilization. I was getting to know a civilization I had never met, yet one whose existence had been bound up with mine for 280,000 years, if not longer. I wanted to tell them that those little fish they had once protected in the waters were now exploring the universe in spaceships of their own making.</p>
+      </div>
+    </section>
+
+    <section class="chapter timed" id="quantum-moon" aria-labelledby="heading-quantum-moon" hidden>
+      <header class="chapter-heading">
+        <span class="chapter-index" aria-hidden="true">07</span>
+        <h2 id="heading-quantum-moon" lang="en" translate="no">VII. Quantum Moon</h2>
+      </header>
+      <div class="prose" data-language="zh" lang="zh-Hans">
+        <p>在这些 Nomai 留下的记录中，我曾多次看到一个名叫 Quantum Moon 的星球。这颗月球会出现在不同星球的轨道上，有时甚至会在我转过头之后突然消失，就像我在博物馆里碰到的那块石头。我花费了数次轮回，才终于理解 Nomai 所发现的三条 Quantum Rules。原来，不只是我的四只眼睛，连我使用 Little Scout这个类似于探测仪的设备拍摄下来的照片，都可以帮助我观察并“确定”一个 Quantum Object 的位置：只要我死死盯着这个Quantum Object或者Quantum Object的照片时，这个Quantum Object就会老老实实待在原地。当我与一个 Quantum Object 一同处于完全的黑暗中时，我甚至可以跟随着它一起移动到另一个地方。然而只要我挪开视线，或者离开这个Quantum Object，这个Quantum Object的位置就又变成了需要我撞见的未知数。</p>
+        <p>利用这些知识，我最终来到了 Quantum Moon 的Sixth Location。这是它围绕着 Eye of the Universe 运动的位置。在这里，我再次看到了 Nomai的形象。只不过，眼前的这位 Nomai 并不是一具骷髅。她站在那里，目光比我们考古发现的任何雕像都要栩栩如生，似乎也在观察着我。</p>
+        <p>她还活着，她的名字叫 Solanum，十分友善，和我几度轮回之前所构想的造成这一切的三眼关底Boss反差很大。由于我们之间的语言并不相通，她利用几块刻有不同符号的石板和我进行交流。终于不再是我从他们遗留的文字里单方面寻找关于轮回的蛛丝马迹了，我现在也可以把一肚子的问题问给一个真正的Nomai，并且得到回应了。</p>
+        <p>在此之前，我告诉她，我曾经在 Quantum Moon 的其他位置看到过一具 Nomai 的尸体。而眼前的 Solanum，似乎正是那具尸体的主人。她也开始怀疑自己的状态。我望着眼前的 Solanum。如果她已经死了，那么现在正在回应我的又是什么？如果她还活着，那么为什么在其他地方，我又只能看到她的尸体？我无法用我所理解的“存在”与“不存在”来描述眼前的这位 Nomai。我们的对话是如此真实，我甚至觉得自己交到了一位从二十八万年前来到我面前的新朋友。</p>
+        <p>经过我们的探讨，我们得出了一个模糊的结论：她或许并不完全活着。对于宇宙中的绝大部分地方而言，她已经和其他 Nomai 一起死去了。然而，在这个不属于那些地方的地方，Quantum Moon的Sixth Location，她随着Quantum Rules移动，与未知共存，才得以今日与我交流。</p>
+      </div>
+      <div class="prose" data-language="en" lang="en" hidden>
+        <p>In the records left behind by the Nomai, I had repeatedly come across a celestial body called the Quantum Moon. This moon appeared in orbit around different planets, sometimes disappearing altogether when I turned my head, like the rock I had encountered in the museum. It took me several loops to understand the three Quantum Rules the Nomai had discovered. It turned out that not only my four eyes, but also photographs taken with a probe-like device called the Little Scout, could help me observe and “determine” the location of a Quantum Object. As long as I kept my eyes fixed on the object or its photograph, it would obediently stay in place. When I was in complete darkness together with a Quantum Object, I could even travel with it to another location. Yet the moment I looked away or left the object behind, its location became an unknown again, something I would have to chance upon.</p>
+        <p>With this knowledge, I finally reached the Quantum Moon's Sixth Location, where it orbited the Eye of the Universe. Here, once again, I saw the figure of a Nomai. But this Nomai was not a skeleton. She stood before me, her gaze more lifelike than any of the statues we had unearthed, seemingly observing me in return.</p>
+        <p>She was alive. Her name was Solanum, and she was very friendly, a far cry from the three-eyed final boss I had imagined a few loops earlier as the cause of all this. Since we didn't speak the same language, she communicated with me using stone tablets engraved with different symbols. At last, instead of searching one-sidedly for clues about the time loop in the words they had left behind, I could ask an actual Nomai all the questions bottled up inside me and receive a response.</p>
+        <p>Before this, I told her, I had seen a Nomai corpse at other locations of the Quantum Moon. And Solanum, standing before me, seemed to be the very person that body belonged to. She, too, had begun to question her own state. I looked at Solanum. If she was already dead, what was responding to me now? If she was alive, why was her corpse all I could see elsewhere? I couldn't describe the Nomai before me using what I understood as “existence” or “non-existence.” Our conversation felt so real that I almost felt I had made a new friend who had come to meet me from 280,000 years ago.</p>
+        <p>Through our discussion, we arrived at a vague conclusion: perhaps she wasn't entirely alive. As far as most places in the universe were concerned, she had died along with the other Nomai. Yet in this place that belonged to none of those places—the Sixth Location of the Quantum Moon—she moved according to the Quantum Rules, coexisting with the unknown, and was thus able to speak with me today.</p>
+      </div>
+    </section>
+
+    <section class="chapter timed" id="eye" aria-labelledby="heading-eye" hidden>
+      <header class="chapter-heading">
+        <span class="chapter-index" aria-hidden="true">08</span>
+        <h2 id="heading-eye" lang="en" translate="no">VIII. The Eye of the Universe</h2>
+      </header>
+      <div class="prose" data-language="zh" lang="zh-Hans">
+        <p>我依旧想知道，究竟是什么东西，让 Nomai 不惜耗费这么多的时间与精力，甚至想要使太阳发生爆炸。在我之前探索过的 Nomai 的遗迹中，几乎每一个地方都曾提到过它的名字：Eye of the Universe。</p>
+        <p>据说，它曾向宇宙中发出过一次比宇宙本身还要古老的信号。也正是因为对这个信号有一种说不清的一见钟情，Nomai 来到了我们的太阳系。然而，当时承载着他们的飞船 Vessel，却被困在了一个名叫 Dark Bramble 的星球内部。这是一颗几乎无法用我对空间的理解去描述的星球。从外面看，它不过是一个破碎的星球。但是，当我驾驶着飞船进入它的内部时，里面却有着比这颗星球本身更为广阔的空间，就像是YouTube上的后室，但是却是自然阴暗风格的。白色的雾气遮挡住了我的视线，我感觉每向前移动一寸，都会坠入未知的破碎之中，在自然形成的断壁残垣中，迷了路。</p>
+        <p>在这个地方，我无法仅凭眼睛辨别自己的位置。于是，我再一次打开了 Signalscope。在一片寂静之中，我听到了口琴的声音。原来，一直被其他鱼人认为失踪了的宇航员 Feldspar，还生活在这里。我在一具巨大生物的骨骼内部找到了熟悉的树木和烤棉花糖用的火堆：是他的营地。望着他的篝火，我突然想起了 Esker。我似乎终于明白了，为什么一个居住在月球上的鱼人，会如此在意来自其他星球的乐器声。这是一起烤棉花糖，谈天说地的邀请，也是一起在宇宙中探索，在寻找我们要去哪里和从哪里来的答案时，提醒着我们是谁的启明灯。当他看到我时，他似乎比我还要兴奋：他终于有一个可以分享自己这些年来的探索经历的人了。</p>
+        <p>又过了几度轮回，通过 Nomai 留下来的求救信号，我最终找到了他们的 Vessel。在 Vessel中，我还发现了一些来自宇宙中其他地方的 Nomai 的通讯记录。原来，并非所有的 Nomai 都随着这个太阳系中 Ghost Matter 的扩散而消失了。在这个宇宙的其他地方，他们的文明还在继续。Nomai这个种族四海为家，驱使着他们文明和科技进步的，仅仅是一颗对宇宙，对一切未知的好奇心。</p>
+        <p>然而，在他们最近的通讯记录中，他们似乎也在讨论着与 Chert 同样的问题：宇宙中的星星正在逐一消亡。我不知道发出这些消息的 Nomai，现在是否还活着。我甚至不知道，在我阅读这些消息的时候，他们所在的星球们是否还存在。对于一条用木桶铁皮桶飞行的鱼人来说，这些问题我或许永远无从得知。</p>
+        <p>在之后的轮回中，我利用 Riebeck 附近 Nomai 遗迹中留下的研究记录，以及 Feldspar 对Giant’s Deep 上的水母的研究，成功进入了 Giant’s Deep 的核心。在那里，我发现了 Nomai 用于寻找 Eye of the Universe 的 Probe Tracking Module。眼前的装置记录着数百万条探测轨迹。原来，每次我醒来时所看到的那场紫色烟花，并不是什么星球发生了爆炸，而是 Nomai 留在 Giant’s Deep轨道上的 Orbital Probe Cannon，正在向宇宙中某个随机方向发射探测器。</p>
+        <p>在我第一次睁开四只眼睛之前，它已经重复了这个过程九百多万次，也终于找到了 Eye of the Universe，完成了Nomai给它的使命。</p>
+        <p>我望着眼前由三个奇怪的符号组成的坐标。原来，这一切的开始，已经是 Nomai 经过了无数次探索之后的结果。我所经历的第一次醒来，并不是这个故事的开始，而是这个过程中的一个点。</p>
+      </div>
+      <div class="prose" data-language="en" lang="en" hidden>
+        <p>I still wanted to know what exactly could have compelled the Nomai to spend so much time and energy, even attempting to make the sun explode. Almost every Nomai ruin I had explored had mentioned its name: the Eye of the Universe.</p>
+        <p>It was said to have once sent out a signal older than the universe itself. It was out of some inexplicable love at first sight with this signal that the Nomai had come to our solar system. Yet the spaceship carrying them, the Vessel, had become trapped inside a planet called Dark Bramble. This was a planet I could hardly describe in terms of my understanding of space. From the outside, it was merely a shattered planet. But when I flew my spaceship inside, the space within was far larger than the planet itself, like the Backrooms on YouTube, only with a dark, organic aesthetic. White fog obscured my vision. With every inch I moved forward, I felt as though I might plunge into unknown fragments of space and lose my way among these naturally formed ruins.</p>
+        <p>Here, I couldn't rely on my eyes alone to locate myself. So I turned on my Signalscope once again. Amid the silence, I heard a harmonica. Feldspar, the astronaut the other fish people had long thought missing, was still living here. Inside the skeleton of an enormous creature, I found familiar trees and a fire for roasting marshmallows: Feldspar's campsite. Looking at their campfire, I suddenly thought of Esker. I seemed finally to understand why a fish person living on the moon would care so much about the sounds of instruments from other planets. Those sounds were an invitation to roast marshmallows together and talk about anything and everything. They were also guiding lights reminding us who we were as we explored the cosmos together, searching for answers to where we were going and where we had come from. When Feldspar saw me, they seemed even more excited than I was. At last, they had someone to share all those years of exploration with.</p>
+        <p>A few more loops passed before I finally found the Nomai Vessel by following the distress signals they had left behind. Inside the Vessel, I also found records of communications from Nomai elsewhere in the universe. Not all the Nomai had vanished when Ghost Matter spread through this solar system. Elsewhere in the universe, their civilization had continued. For the Nomai, the whole cosmos was home. What drove the advancement of their civilization and technology was nothing more than a curiosity about the universe and everything unknown.</p>
+        <p>Yet their most recent communications seemed to concern the same problem Chert had discovered: stars across the universe were dying out one by one. I didn't know whether the Nomai who had sent these messages were still alive. I didn't even know if the planets they inhabited still existed as I read their messages. For a fish person flying around in a wooden barrel and a metal drum, these were questions I might never have answers to.</p>
+        <p>In subsequent loops, using research records left in the Nomai ruins near Riebeck and Feldspar's discoveries about the jellyfish on Giant’s Deep, I managed to reach the core of Giant’s Deep. There I found the Probe Tracking Module the Nomai had used to search for the Eye of the Universe. The device before me had recorded millions of probe trajectories. It turned out that the purple firework I saw every time I woke up wasn't a planet exploding. It was the Orbital Probe Cannon the Nomai had left in orbit around Giant’s Deep, firing a probe in a random direction into the cosmos.</p>
+        <p>Before I had opened my four eyes for the very first time, it had already repeated this process more than nine million times. At last, it had found the Eye of the Universe and fulfilled the mission the Nomai had entrusted to it.</p>
+        <p>I looked at the coordinates before me, composed of three peculiar symbols. What I had thought was the beginning of it all was already the result of countless Nomai explorations. My first awakening wasn't the beginning of this story. It was a point within that process.</p>
+      </div>
+    </section>
+
+    <section class="chapter timed" id="stranger" aria-labelledby="heading-stranger" hidden>
+      <header class="chapter-heading">
+        <span class="chapter-index" aria-hidden="true">09</span>
+        <h2 id="heading-stranger" lang="en" translate="no">IX. The Stranger</h2>
+      </header>
+      <div class="prose" data-language="zh" lang="zh-Hans">
+        <p>然而，在我寻找 Eye of the Universe 的过程中，我还发现了另一个似乎不属于这个太阳系的东西。在 Timber Hearth 的一座无线电塔中，有几张由 Deep Space Satellite 拍摄的照片。其中的一张照片上，似乎有什么东西遮挡住了太阳的一小部分。我驾驶着铁皮木桶“大美人儿”飞船，顺着照片所记录的信息，在太空中等待着那个黑影再次出现。</p>
+        <p>随着我的飞船逐渐靠近它，一个原本无法被观察到的巨大物体突然出现在了我的眼前。我们叫它“The Stranger”。</p>
+        <p>当我从入口处乘着木筏进入它的内部时，我甚至无法相信，这是一个环形的人造世界：刚刚那个漂浮在宇宙中的黑色物体，内部竟拥有着自己的山川河流，以及一个个人造的小村落。看着建筑风格，现在的我只能判断眼前的景象完全不是出自Nomai之手。看来，足迹踏遍太阳系山河的Nomai，也有遗漏的地方。</p>
+        <p>只是，这里没有任何声音向我打招呼，也没有人演奏音乐，只是一座空城，就像《Lessons of Darkness》里人类离开后的地球奇观。</p>
+        <p>我在这些木制建筑中发现了许多可用于光线投影的胶片，即 Slide Reels。与 Nomai 不同，这个文明似乎主要通过图像向我讲述着他们的故事。</p>
+        <p>图像中的生物有着像鹿一样的角，我姑且称他们为鹿人吧。</p>
+        <p>他们曾经生活在一个拥有着巨大环形行星的世界中。他们也曾接收到 Eye of the Universe的信号。与 Nomai 一样，他们对于这个来自遥远宇宙的信号产生了好奇。为了寻找它，他们甚至拆毁了自己的家园，利用自己星球的资源建造了眼前这个巨大的、人造的世界，并在宇宙中航行，寻找“Eye of the Universe”。有趣的是，驱使他们背井离乡的，并非像Nomai那般对未知的渴望。相反，他们把Eye of the Universe看成是指引他们走向美好的神明。</p>
+        <p>然而，当他们终于找到 Eye of the Universe 时，却看到了一个自己无法接受的景象：自己的身体化为枯骨，静静地躺在草地上；星星消失，整个宇宙在此终结。</p>
+        <p>曾经被他们视作神明的东西，骤然跌落神坛，突然成为了他们所恐惧的恶魔。他们烧毁了为神明建造的寺庙，仿佛要抹去过去做出错误判断、侍奉邪神的自己。或许是不希望再有其他文明发现Eye of the Universe ，重蹈他们的覆辙，他们建造了一个装置，将 Eye of the Universe 发出的信号屏蔽了起来。</p>
+        <p>然后，他们试图回到自己的家园。然而，他们的家园已经不复存在，家园的一切都变成了承载他们来到Eye of the Universe面前的“The Stranger”。于是，他们利用自己所拥有的技术，在这个人造世界中又创造了另一个世界，一个属于他们记忆中家园的世界。</p>
+        <p>我在一间隐藏在建筑内部的房间中，发现了围坐在绿色篝火旁的鹿人。他们的身体已经干枯，手中却仍握着一个散发着绿色幽光的提灯——Artifact。</p>
+        <p>当我拿着同样的装置，在他们的篝火旁睡着之后，我再次睁开眼睛，眼前竟是另一个世界：我听到了夜晚树林中的虫鸣，与Timber Hearth有几分相似。或许，因为乡愁是共通的情感，这个由乡愁而诞生的世界看起来并不陌生，反而带有一丝熟悉感。</p>
+        <p>向四周望去，我看到了远处木屋中的灯光，甚至听到了屋子里传来的音乐。这里的鹿人还活着！或者说，他们在梦境之外的身体已经千古，而还在这里，他们重新创造的自己所怀念的家园里，让自己的意识停留在其中，继续着某种意义上的生活。这样一来，他们不再需要面对宇宙中的任何变化，因为在这个美丽的梦境世界中，太阳不会爆炸，他们也不需要再次经历失去自己所熟悉的一切的痛苦，只有家：故乡的星球和大家。我也理解了“Aniara”里面的客人在得知飞船事故后为何会如此执着于使用Mima这个能感受地球自然风光的仪器，毕竟和鹿人一样，经历美好安详的梦境就可以不必经历未知的危险和焦虑了。</p>
+        <p>然而，当我试着靠近他们时，他们却将我手中的火焰熄灭，将我驱逐出他们的世界。</p>
+        <p>我再一次在绿色的幽火提灯旁醒来，面对着眼前一具具已经失去了生命的身体，我突然觉得，刚才那个驱逐我的世界才是真正生活的世界，一个不会迎来第二天，不会迎来未知的美妙又温馨的夜晚。</p>
+        <p>而在 The Stranger 的另一个地方，我发现了一个被三道封印锁住的巨大容器。我试着利用这个世界中一些不符合现实世界物理规律的东西，理解这个 Simulation 的运行方式。当我将Artifact 放在地上，走出它的照明范围时，眼前的树木、建筑以及道路都变成了另一种电脑建模般的形态：我看到了这个世界的构成。</p>
+        <p>就像我第一次在 Timber Hearth 上发现的那样，我并不能用自己的嘴说话，只能通过对话框中的选项与其他鱼人交流。我似乎又一次看到了自己所处的世界的规则和边界。</p>
+        <p>利用我在这个 Simulation 中发现的规则，我最终解开了那三道封印。在容器内部，我看到了一位独自坐在黑暗中的鹿人：The Prisoner。这个鹿人看着我，我瞬间全身僵住，感到恐惧。这不是死亡的恐惧，毕竟我已经死过无数次了。我怕的是The Prisoner，和其他鹿人一样，忌惮我的越界，将我赶出属于他们的梦境，让我这一世的努力又功亏一篑，只得从Timber Hearth 的深呼吸开始，重新解开所有机关。</p>
+        <p>幸运的是，他没有像其他鹿人一样驱逐我，反而向我递出了一个能够传递记忆的装置——Vision Torch。通过这个装置，我看到了他的故事。原来，在其他鹿人屏蔽 Eye of the Universe 的信号之后，他曾独自关闭这个屏蔽装置一小段时间。也正因为如此，他被自己的同伴囚禁在了这里。</p>
+        <p>他不知道，在他重新释放 Eye of the Universe 的信号之后，宇宙中发生了什么。于是，我也拿起了那个装置。我将自己所看到的一切展现在他的眼前：曾经有一艘来自遥远星系的 Nomai 的飞船，接收到了他所释放的信号。哪怕其他鹿人后来又把 Eye of the Universe 的信号重新屏蔽掉，Nomai 还是因为这一瞬间的信号所燃起的好奇心，来到了这个太阳系，并在不同的星球上建立了自己的家园。他们曾经在一颗小小的星球上，发现了仍然生活在水中的四眼生物。然后Nomai 消亡了，而那些小小的水中四眼生物逐渐进化成了现在的鱼人，他们走出了水面，建造了属于自己的房屋，也建造了属于自己的飞船，他们中的一位，在一场永远无法结束的梦境中，得到了Nomai来到太阳系所寻找的答案：Eye of the Universe 的坐标，也来到了这里，来到了The Prisoner面前。</p>
+        <p>他望着我，发出了我无法理解的声音。这声音有悲壮，有苍凉，也有感动，有释怀。我们没有共同的语言，甚至，我们的身体都不属于同一种生物。但我似乎能理解他此刻想表达什么。</p>
+        <p>在漫长的囚禁之中，他或许一直不知道，自己曾经做出的那个决定，究竟有没有在这个宇宙中留下任何痕迹。而现在，站在他面前的我，便是那个决定的开花结果。</p>
+        <p>如果他没有重新释放那个信号，Nomai 或许不会来到我们的太阳系。如果 Nomai 没有来到我们的太阳系，我便不会坐在自己用木板和金属拼凑出来的飞船中，阅读着Nomai留下的文字，也不会观看着鹿人的影像，最后和The Prisoner共享彼此的故事。</p>
+        <p class="refrain">我们互相见证了彼此的存在。</p>
+        <p>他随后离开了自己的囚室。当我再次来到湖边时，他给我留下了最后一段影像。在影像中，我们一同坐在一艘木筏上，向着远处缓缓驶去。好像在故事的另一个结局中，我们真的一起去探索了这个宇宙。然而，我已经无法再次见到他了。</p>
+        <p>我想起了鹿人最初在 Eye of the Universe 中所看到的那个景象。他们看到了自己的消失。他们因此认为，那个景象所代表的，一定是某种需要被阻止的事情。然而，如果他们所看到的，不只是一个世界的结束呢？在他们的文明消失之后，Nomai 抵达了这个太阳系。在 Nomai 消失之后，我们鱼人——Hearthians ，走出了水面。</p>
+        <p>我们并没有因为他们的消失而成为他们的替代品。我们甚至拥有着与他们完全不同的身体、语言，以及对于这个宇宙的理解。然而，他们曾经的存在，仍然是我们能够来到这里的原因之一。</p>
+        <p>或许，我们的消失也并不意味着一切堕入虚无，之后什么都不会发生。我们并不一定要作为未来世界中的某个生命继续存在，才能与那个世界产生联系。我们本来就依靠着彼此互相见证过去和现在的存在，在彼此的痕迹中寻找我们从哪里来的答案，得到我们要到哪里去的启发。我想，我已经完全不再害怕下一次死亡了，就算是无法醒来的死亡。</p>
+      </div>
+      <div class="prose" data-language="en" lang="en" hidden>
+        <p>Yet during my search for the Eye of the Universe, I also discovered something else that didn't seem to belong to this solar system. Inside a radio tower on Timber Hearth were several photographs taken by the Deep Space Satellite. In one photograph, something seemed to obscure a small part of the sun. Following the information recorded in the photographs, I flew my wooden-barrel-and-metal-drum “beauty” into space and waited for the shadow to appear again.</p>
+        <p>As my spaceship drew closer, an enormous object that had previously been impossible to see suddenly materialized before my eyes. We called it “the Stranger.”</p>
+        <p>When I entered through its entrance aboard a raft, I could hardly believe what I saw: a ring-shaped artificial world. That black object floating in space contained mountains and rivers of its own, along with little constructed villages. Judging by the architecture, all I could say at this point was that none of this was the work of the Nomai. Apparently, even the Nomai, who had traveled across the mountains and rivers of the solar system, had missed a few places.</p>
+        <p>But no voices greeted me here, nor was anyone playing music. It was simply an empty town, like the strange spectacles of an Earth deserted by humans in <em>Lessons of Darkness</em>.</p>
+        <p>Inside these wooden buildings I found many strips of film that could be projected using light: Slide Reels. Unlike the Nomai, this civilization seemed to tell me its story primarily through images.</p>
+        <p>The creatures in the images had antlers like deer. For now, I'll call them deer people.</p>
+        <p>They had once lived in a world beneath an enormous ringed planet. They, too, had received a signal from the Eye of the Universe. Like the Nomai, they had grown curious about this signal from the distant cosmos. To find it, they had even dismantled their home, using the resources of their planet to build the vast artificial world before me and travel through space in search of the “Eye of the Universe.” Interestingly, what had driven them to abandon their home was not the Nomai's yearning for the unknown. Instead, they regarded the Eye of the Universe as a deity that would guide them toward something wonderful.</p>
+        <p>Yet when they finally found the Eye of the Universe, they saw a vision they could not accept: their own bodies reduced to skeletons, lying quietly in the grass; the stars disappearing, the entire universe coming to an end.</p>
+        <p>What they had once worshipped as a god abruptly fell from its pedestal, becoming a demon they feared. They burned down the temples they had built for their deity, as though trying to erase the selves who had once judged so wrongly and served a false god. Perhaps in the hope that no other civilization would discover the Eye of the Universe and repeat their mistake, they built a device to block the signal it emitted.</p>
+        <p>Then they tried to return home. But their home no longer existed. Everything that had once been home had been transformed into the Stranger, which had carried them to the Eye of the Universe. So, with the technology they possessed, they created yet another world inside this artificial one: a world belonging to their memories of home.</p>
+        <p>In a chamber concealed within a building, I discovered deer people seated around a green campfire. Their bodies had withered, but their hands still clasped lanterns emitting an eerie green light—the Artifacts.</p>
+        <p>Holding an identical device, I fell asleep beside their campfire. When I opened my eyes again, another world lay before me. I heard insects chirping in the woods at night, a little like Timber Hearth. Perhaps because homesickness is a feeling we share, this world born of homesickness didn't feel alien to me. Instead, it had a certain familiarity.</p>
+        <p>Looking around, I could see lights in distant wooden houses and even hear music coming from within. The deer people here were alive! Or rather, their bodies outside this dream had long since passed away, while here, in the home they had recreated out of longing, their consciousness remained, continuing to live in some sense. This way, they no longer needed to confront any changes in the universe. In this beautiful dream world, the sun wouldn't explode, and they wouldn't have to endure again the pain of losing everything familiar. There was only home: their native planet and everyone they knew. I also understood why the passengers in <em>Aniara</em>, after learning of their spaceship's accident, were so desperate to use Mima, the device through which they could experience the natural landscapes of Earth. Like the deer people, they could inhabit a beautiful, peaceful dream rather than face the dangers and anxieties of the unknown.</p>
+        <p>Yet when I tried to approach them, they extinguished the flame in my hand and expelled me from their world.</p>
+        <p>I woke up again beside the eerie green lanterns. Looking at the lifeless bodies before me, I suddenly felt that the world that had just expelled me was where life really was: a beautiful, cozy night that would never give way to another day, never give way to the unknown.</p>
+        <p>Elsewhere on the Stranger, I found an enormous vault locked by three seals. I tried to understand how this Simulation worked by making use of things in this world that didn't conform to the physical laws of reality. When I set my Artifact on the ground and walked beyond its radius of light, the trees, buildings, and paths before me transformed into something resembling computer models. I could see what this world was made of.</p>
+        <p>Just as I had discovered when I first arrived on Timber Hearth, I couldn't speak with my own mouth; I could only communicate with the other fish people through the options in a dialogue box. Once again, I seemed to glimpse the rules and boundaries of the world I inhabited.</p>
+        <p>Using the rules I had discovered within the Simulation, I finally undid all three seals. Inside the vault, I saw a deer person sitting alone in the darkness: the Prisoner. As this deer person looked at me, I froze with fear. It wasn't the fear of death; I had died countless times already. I was afraid that the Prisoner, like the other deer people, would resent my transgression and cast me out of their dream, rendering all my efforts in this lifetime futile and forcing me to begin again with that deep breath on Timber Hearth, undoing every mechanism all over again.</p>
+        <p>Fortunately, unlike the other deer people, the Prisoner didn't drive me away. Instead, they offered me a device that could convey memories: a Vision Torch. Through it, I saw their story. After the other deer people had blocked the signal from the Eye of the Universe, the Prisoner had briefly disabled the signal blocker on their own. It was for this act that their companions had imprisoned them here.</p>
+        <p>They didn't know what had happened in the universe after they released the Eye's signal. So I took up the device myself. I showed them everything I had seen: a Nomai spaceship from a distant galaxy had once received the signal they had released. Even though the other deer people subsequently blocked it again, the curiosity kindled by that fleeting signal had brought the Nomai to this solar system, where they made homes on different planets. On a tiny planet, they had discovered four-eyed creatures still living in the water. Then the Nomai had vanished, and those little four-eyed aquatic creatures had gradually evolved into the fish people of today. They had emerged from the water, built houses of their own, and built spaceships of their own. One of them, in a dream that seemed never to end, had found what the Nomai had come to the solar system in search of: the coordinates of the Eye of the Universe. And that fish person had come here, to stand before the Prisoner.</p>
+        <p>They looked at me and uttered a sound I couldn't understand. There was tragic grandeur in it, desolation, tenderness, and release. We shared no language; our bodies did not even belong to the same species. Yet I seemed to understand what they wanted to express in that moment.</p>
+        <p>Throughout their long imprisonment, they might never have known whether the decision they once made had left any trace in the universe. And now I, standing before them, was the fruit of that decision.</p>
+        <p>Had they not released that signal again, the Nomai might never have come to our solar system. Had the Nomai never come to our solar system, I wouldn't be sitting in my spaceship cobbled together from wood and metal, reading their words. Nor would I have watched the deer people's images and eventually shared our stories with the Prisoner.</p>
+        <p class="refrain">We bore witness to each other's existence.</p>
+        <p>They then left their cell. When I returned to the lakeshore, they had left me one final vision. In it, we sat on a raft together, drifting slowly into the distance. It was as though, in another ending to this story, we really had gone off to explore the universe together. But I could no longer see them again.</p>
+        <p>I recalled the vision the deer people had first seen in the Eye of the Universe. They had seen their own disappearance. And so they had concluded that what the vision represented must be something to prevent. But what if they had seen more than the end of a world? After their civilization disappeared, the Nomai arrived in this solar system. After the Nomai disappeared, we fish people—the Hearthians—emerged from the water.</p>
+        <p>We hadn't become their replacements simply because they had disappeared. We had entirely different bodies, languages, and understandings of the universe. Yet the fact that they had once existed was still one of the reasons we could be here.</p>
+        <p>Perhaps our disappearance, too, would not mean that everything would fall into nothingness, that nothing would happen afterward. We need not continue to exist as some living being in a future world in order to have a relationship with that world. We had always relied on one another to bear witness to existence, past and present, searching one another's traces for answers to where we came from and for inspiration as to where we might go. I think I was no longer afraid of my next death, even a death from which I would never wake.</p>
+      </div>
+    </section>
+
+    <section class="chapter timed" id="last-loop" aria-labelledby="heading-last-loop" hidden>
+      <header class="chapter-heading">
+        <span class="chapter-index" aria-hidden="true">10</span>
+        <h2 id="heading-last-loop" lang="en" translate="no">X. The Last Loop</h2>
+      </header>
+      <div class="prose" data-language="zh" lang="zh-Hans">
+        <p>我再一次睁开了双眼。Slate 依旧坐在篝火堆旁。天空中那颗璀璨如夜明珠的星球旁边，依旧绽放着那场紫色烟花。</p>
+        <p>只是，这一次，我已经知道它意味着什么。我知道那个探测器会飞向哪里。我知道太阳将会在什么时候开始变红。我知道 Ash Twin 上的沙子会在什么时候流向另一颗星球，也知道 Chert会在什么时候意识到这个宇宙正在消失。</p>
+        <p>我似乎已经能够在脑海中预演这个世界接下来将要发生的一切，但这些一路走来所收获的知识，并没有让我拥有改变太阳爆炸，群星陨落，甚至是安慰Chert的能力。</p>
+        <p>我没有立刻登上飞船。我再次坐在了 Slate 的旁边，拿起一颗棉花糖，在眼前的篝火上烤了起来。在无数次轮回中，我总是尽可能快地离开这里。毕竟，我的时间只有22分钟，我必须尽快抵达某个星球，并在那里解开无穷无尽的机关，寻找答案。</p>
+        <p>然而，这一次，我突然想要再次感受一下这里的东西。火焰的温度，夏虫的鸣叫，树叶的沙响，远处瀑布的叮咚……还有一个正在等待着我结束宇宙探险、回到这里的朋友。</p>
+        <p>我知道自己不会回来了。然而，我甚至无法通过眼前的对话框，将这句话告诉 Slate。我只好站起身，走向了升降台，最后一次驾驶着他打造的“大美人儿”一飞冲天。</p>
+        <p>在 Ash Twin 的内部，我找到了Nomai用来维持着整个 Time Loop 的装置。Ash Twin Project。在这个装置的中心，有一个名为 Advanced Warp Core 的东西。只要将它从原位取出，Nomai 的装置便无法再将我的记忆传送回22分钟之前。我走到它的面前。之前，我曾无数次希望自己能够结束这个轮回，结束这一次又一次的死亡。然而，之前的几次旅程中，就算我知道Time Loop的运作方式，我却迟迟不曾动手结束轮回，因为所谓结束轮回，并不意味着结束死亡。恰恰相反，它意味着我的下一次死亡将会成为真正的死亡。只要我愿意，我还可以继续留在这个世界中，和Slate一直一直吃棉花糖，然后将 Signalscope 对向无尽的深空，聆听鱼人旅者的弹奏，也可以一次又一次地见到 二十八万年前的老朋友Solanum。我拥有着一个几乎不会结束的世界，就像那些生活在 The Stranger 中的鹿人一样。</p>
+        <p>然而，我突然想知道，如果这个世界真的结束了，在它之后，又会有什么样的世界呢？我想起了 Nomai，想起了 Solanum，也想起了那个在漫长的黑暗中，仍然希望有其他生命能够听到宇宙声音的鹿人The Prisoner。</p>
+        <p>于是，我取出了 Advanced Warp Core，听到了那段熟悉的，意味着这一轮即将结束的BGM。只不过，这一次，它似乎有所不同。</p>
+        <p>我回到飞船上，打开 Signalscope。来自不同星球的音乐依旧在那里：Chert 的鼓声，Riebeck的 Banjo，Gabbro 的长笛。他们依旧在各自的星球上，做着属于自己的事情。</p>
+        <p>我想要告诉他们，我已经找到了 Eye of the Universe，也想告诉他们，这个宇宙已经无法被我们拯救了。</p>
+        <p>然而，我剩下的时间已经不足以再去见他们。我只能带着他们的声音，前往 Dark Bramble。在 Vessel 中，我将 Advanced Warp Core 放入了原本属于它的位置，输入了我在 Giant’s Deep 中找到的Eye of the Universe坐标，启动了飞船。</p>
+        <p>窗外的一切瞬间消失了。</p>
+        <p>当我再次看到窗外的景象时，眼前已经不再是我所熟悉的太阳系。</p>
+        <p>我望向远处。</p>
+        <p>在那里，那个曾经孕育了 Nomai、也孕育了我们的太阳，最后一次散发出了它蓝白色的光芒。这一次，光芒没有吞噬我。我看着它消失在了宇宙中。</p>
+        <p class="refrain">Timber Hearth 不在了。</p>
+        <p class="refrain">Slate 不在了。</p>
+        <p class="refrain">那个我曾经无数次从中醒来的世界，也不在了。</p>
+        <p>我低下头，看着自己手中的 Signalscope，已经没有任何来自他们的信号了。</p>
+        <p>我转过身，眼前是 Eye of the Universe。我继续向前走去。</p>
+      </div>
+      <div class="prose" data-language="en" lang="en" hidden>
+        <p>I opened my eyes once again. Slate was still sitting beside the campfire. Beside that planet shining like a luminous pearl in the sky, the same purple firework was still blossoming.</p>
+        <p>Only this time, I knew what it meant. I knew where that probe would fly. I knew when the sun would begin to turn red. I knew when the sand on Ash Twin would flow to the other planet, and when Chert would realize that this universe was disappearing.</p>
+        <p>I seemed able to rehearse in my mind everything that would happen next in this world. Yet none of the knowledge I had acquired along the way had given me the power to change the fate of the exploding sun or the falling stars, or even to comfort Chert.</p>
+        <p>I didn't board my spaceship immediately. I sat down beside Slate again, picked up a marshmallow, and began roasting it over the fire. In countless loops I had always left this place as quickly as possible. After all, I had only twenty-two minutes. I needed to reach a planet as quickly as I could, solve endless puzzles, and look for answers.</p>
+        <p>This time, though, I suddenly wanted to experience the things here again. The warmth of the flames, the chirping of summer insects, the rustling of leaves, the gentle splashing of the distant waterfall… and a friend waiting for me to finish my exploration of the cosmos and return here.</p>
+        <p>I knew I wouldn't be coming back. Yet I couldn't even tell Slate that through the dialogue box before me. All I could do was stand up, walk toward the elevator, and soar into the sky for the last time in the “beauty” they had built.</p>
+        <p>Inside Ash Twin, I found the device the Nomai had used to sustain the entire Time Loop: the Ash Twin Project. At its center was something called the Advanced Warp Core. If I removed it, the Nomai device would no longer be able to send my memories back twenty-two minutes. I walked up to it. Countless times before, I had wished to put an end to the loop, an end to dying over and over again. Yet even after learning how the Time Loop worked, I had hesitated for several journeys to bring it to an end, because ending the loop didn't mean ending death. Quite the opposite: it meant my next death would be a real death. As long as I wished, I could remain in this world, eating marshmallows with Slate again and again, pointing my Signalscope into the boundless depths of space to listen to the fish-person travelers play, or visiting my old friend Solanum from 280,000 years ago time after time. I possessed a world that would almost never end, just like the deer people living on the Stranger.</p>
+        <p>Yet suddenly I wanted to know: if this world really ended, what kind of world might come after it? I thought of the Nomai, of Solanum, and of the deer person who, throughout the long darkness, had still hoped other living beings might hear the voice of the universe—the Prisoner.</p>
+        <p>So I removed the Advanced Warp Core and heard that familiar piece of background music signaling the imminent end of the loop. Only this time, it sounded somehow different.</p>
+        <p>I returned to my spaceship and turned on the Signalscope. The music from the different planets was still there: Chert's drum, Riebeck's banjo, Gabbro's flute. They were still on their respective planets, going about their own affairs.</p>
+        <p>I wanted to tell them I had found the Eye of the Universe. I also wanted to tell them that this universe was beyond our power to save.</p>
+        <p>But I no longer had enough time to see them again. All I could do was carry their sounds with me to Dark Bramble. Inside the Vessel, I placed the Advanced Warp Core where it belonged, entered the coordinates of the Eye of the Universe I had found on Giant’s Deep, and activated the spaceship.</p>
+        <p>Everything outside the window vanished in an instant.</p>
+        <p>When I could see through the window again, the solar system I knew was no longer before me.</p>
+        <p>I looked into the distance.</p>
+        <p>There, the sun that had once nurtured the Nomai and had nurtured us, too, emitted its blue-white radiance for the last time. This time, the light didn't swallow me. I watched it disappear into the cosmos.</p>
+        <p class="refrain">Timber Hearth was gone.</p>
+        <p class="refrain">Slate was gone.</p>
+        <p class="refrain">The world in which I had awakened countless times was gone, too.</p>
+        <p>I looked down at the Signalscope in my hand. There were no longer any signals from them.</p>
+        <p>I turned around. Before me was the Eye of the Universe. I continued walking toward it.</p>
+      </div>
+    </section>
+
+    <section class="chapter timeless" id="campfire" aria-labelledby="heading-campfire" hidden>
+      <header class="chapter-heading">
+        <span class="chapter-index" aria-hidden="true">✦</span>
+        <h2 id="heading-campfire" lang="en" translate="no">The Campfire</h2>
+      </header>
+      <div class="prose" data-language="zh" lang="zh-Hans">
+        <p>我不知道自己在这里行走了多久。这里的空间似乎无法用我之前的经验去理解。当我向前走时，原本在我脚下的东西会出现在我的头顶，而我以为自己正在靠近的东西，又会突然出现在遥远的地方，像Attack on Titan里面的道路世界一样，彼此相连，又遥不可及。</p>
+        <p>最后，我纵身跃入了眼前的巨大漩涡。</p>
+        <p class="ellipsis">……</p>
+        <p>再次恢复意识时，我竟然站在了 Timber Hearth 的博物馆里，这里有我第一次来到这个世界时所看到的那些展品，只不过，展品上的文字已经发生了变化，上面记录着一个已经消失的文明：Hearthians。</p>
+        <p>我望着 Outer Wilds Ventures 的宇航员们的照片。现在的我们，也不过是一个只能通过博物馆中的文字来描述的存在，就像我第一次在这里了解到的 Nomai 一样。</p>
+        <p>我继续向前走，来到了博物馆的最高处。在那里，我看到了无数闪烁着光芒的星系，它们逐渐向我靠近。又或者，是我正在逐渐向它们靠近。</p>
+        <p>当我再次看清眼前的东西时，我发现自己正站在一片森林之中。草木之间闪烁着萤火虫般的光芒，平静又动态，就像我刚刚所看到的那些星系。</p>
+        <p>我望着这些光芒一个接一个地消失，直到最后一个光点也熄灭了，整个宇宙没有发出任何声音。</p>
+        <p>我不知道这意味着什么，也不知道，在宇宙已经不存在的情况下，现在的我又处于什么地方，但我仍然可以向前走。我继续在这片黑暗的森林中寻找着什么。</p>
+        <p>突然，我看到了一个熟悉的身影，那似乎是我自己。而当我走近时，眼前却出现了一堆尚未被点燃的木柴。我将它们点燃。星星之火逐渐照亮了我的四周，眼前不再是未知：篝火旁出现了一张熟悉的摇椅。</p>
+        <p>Esker 正坐在那里。好像我们不过是结束了一天的探索，又回到了一个可以休息的地方。他似乎在等待着其他的人。</p>
+        <p>于是，我拿出了 Signalscope。</p>
+        <p>我听到了 Banjo 的声音，顺着声音的方向，我找到了 Riebeck。</p>
+        <p>我听到了鼓声，顺着鼓声，我找到了 Chert。</p>
+        <p>然后是 Gabbro 的长笛，以及 Feldspar 的口琴。</p>
+        <p>他们的声音在这片原本已经不存在任何星球的空间中，重新有了自己的位置。</p>
+        <p>我将他们一个个地带回了篝火旁。</p>
+        <p>在森林的更深处，我还听到了一段我从未通过 Signalscope 听到过的声音。那里出现了Nomai 的枯骨。在那些 Nomai 的枯骨的帮助下，我又一次找到了 Solanum，仿佛那些我无法对上名字的Nomai在冥冥之中帮助我和Solanum重逢，一起见证接下来发生的一切。</p>
+        <p>Solanum也来到了我们的篝火旁。</p>
+        <p>最后，我找到了那个曾被自己的文明遗忘在黑暗中的鹿人——The Prisoner。他似乎仍然有些犹豫。或许，他仍然不知道，自己所代表的那个文明，是否应该参与眼前正在发生的事情。</p>
+        <p>我邀请他加入我们。</p>
+        <p>我望着围坐在篝火旁的大家：Esker、Riebeck、Chert、Gabbro、Feldspar、Solanum，还有 The Prisoner。</p>
+        <p>他们之中的一些人，曾与我生活在同一个星球上。一些人则生活在二十八万年前。还有一个人，甚至在 Nomai 到达这个太阳系之前，就已经被囚禁在自己所创造的世界中。在这个宇宙尚且存在的时候，我们从未能够像现在这样坐在一起，烤棉花糖。</p>
+        <p>现在，那个曾经将我们分隔在不同空间与时间中的宇宙，已经消失了。我不知道眼前的他们，究竟是他们自己，还是我记忆中的他们。就像我不知道自己第一次睁开四只眼睛时，究竟是成为了一位 Hearthian，还是在做一个关于 Hearthian 的梦。但我确定，我与他们跨越一次次生死轮回的交流经历已经让我百感交集，因此我们之间的关系无比真实，仅此足矣。“Solaris”里面的客人是或者不是物质上的真，又有何妨？</p>
+        <p>但眼前的篝火依旧散发着温度，温暖着我湖蓝色的手臂。我也依旧能够听见他们的声音。</p>
+        <p>我邀请 Esker 开始演奏。然后，Riebeck 拿起了自己的 Banjo，Chert 敲响了他的鼓，Gabbro吹起了长笛，Feldspar 吹起了口琴，Solanum 也演奏起了自己的乐器，最后，The Prisoner 加入了他们的演奏。</p>
+        <p>我听到了那首曾经散落在整个太阳系中的曲子。在之前的轮回中，我曾无数次将Signalscope 指向不同的星球，试图听清其中的某一部分。然而，现在，我已经不需要将 Signalscope指向任何地方了。我坐在他们之间。</p>
+        <p>那些曾经来自不同空间、不同时间，甚至不同文明的声音，在眼前的这堆篝火旁重合在了一起。我第一次完整地听到这首曲子。</p>
+        <p>我抬头看向篝火上方，随着他们的演奏，一些无法辨认的浅蓝色光芒正在烟雾中缓缓汇聚，又与太阳爆炸前那冰蓝色的强光截然不同。它们不断地改变着自己的形态，像是一个尚未拥有自己形状的世界。</p>
+        <p>Solanum 似乎在等待着我去观察它。或许，这就是她曾经想要知道的，关于一个四海之家的Nomai家族来到 Eye of the Universe 之后将会发生的事情。</p>
+        <p>我知道，我们接下来将要见证的，或许是另一个宇宙的诞生。或许是一个没有 Timber Hearth ，没有 Nomai，不再属于我们任何一个人的宇宙。</p>
+        <p>我望向 The Prisoner。曾经，他的文明因为看到了这样一个未来，而试图将这个未来永远地隔绝在自己所生活的世界之外。然而，现在的他，和我们坐在一起。我们正在共同等待着那个没有我们的世界的到来。</p>
+        <p>我最后一次拿起了篝火旁的棉花糖。没有人催促我继续前往下一个地方。也没有什么事情需要我在22分钟之内完成。我不知道还剩下多少时间，又或者，在这个地方，已经没有所谓“剩下多少时间”了。只要我愿意，我似乎还可以再听一遍他们的演奏，再看一会儿眼前的火焰。</p>
+        <p>我最后一次望向围坐在篝火旁的大家，然后走向那个仍不断变换形态的光球。这光球很大，和电影“Melancholia”里面毁灭地球的忧郁星很像，我也好像理解了为何女主会在地球毁灭之际如此淡定，因为这一次，我也想和这个游戏里的他们一起，见证旧宇宙的消逝，迎接新世界的诞生。</p>
+        <p>我走进了光球，白色的光芒逐渐吞噬了我的视野，我深吸了一口气。我仍然不知道这个游戏的胜利条件是什么，但我似乎知道了我Sad Planets的期末作业要写什么。鱼人之躯是何等渺小，上九天揽月，也终不似宇宙浩荡。不论是无尽的苍穹，还是并不特殊的我们，终究都在生死轮回之中。所求无非是朝闻道，夕死可矣。我们向死而生，就像“Encounters at the End of the World”里独自走向内陆深山的企鹅。我们是宇宙新生的过程，因此不需要被新的宇宙记得，只求末日到来之时，有曾经寻道时的一幕幕，一起迎接既定的更迭。</p>
+      </div>
+      <div class="prose" data-language="en" lang="en" hidden>
+        <p>I didn't know how long I had been walking here. This space seemed impossible to comprehend through my previous experience. As I walked forward, what had been beneath my feet would appear above my head, and what I thought I was approaching would suddenly appear far away. It was like the world of the Paths in <em>Attack on Titan</em>: all things interconnected, yet impossibly far apart.</p>
+        <p>At last, I threw myself into the enormous vortex before me.</p>
+        <p class="ellipsis">…</p>
+        <p>When I regained consciousness, I found myself standing in the museum on Timber Hearth. Here were the exhibits I had seen when I first arrived in this world, only the text on the exhibits had changed. It now documented a vanished civilization: the Hearthians.</p>
+        <p>I looked at the photograph of the astronauts of Outer Wilds Ventures. Now we, too, were nothing more than an existence that could only be described in the words of a museum, just as the Nomai had been when I first learned about them here.</p>
+        <p>I continued walking until I reached the highest point of the museum. There I saw countless galaxies glimmering with light. They were gradually drawing closer to me. Or perhaps I was gradually drawing closer to them.</p>
+        <p>When I could make out my surroundings again, I found myself standing in a forest. Lights flickered among the grass and trees like fireflies, tranquil yet in motion, just like the galaxies I had seen a moment ago.</p>
+        <p>I watched these lights disappear one by one, until the last speck of light went out. The entire universe made no sound.</p>
+        <p>I didn't know what this meant. Nor did I know where I could possibly be if the universe no longer existed. Yet I could still walk forward. I continued searching for something in this dark forest.</p>
+        <p>Suddenly I saw a familiar figure that seemed to be myself. But when I drew closer, there was a pile of unlit firewood before me. I lit it. Little sparks of fire gradually illuminated my surroundings, and what lay before me was no longer unknown: a familiar rocking chair appeared beside the campfire.</p>
+        <p>Esker was sitting there. It was as though we had simply finished a day's exploration and returned somewhere we could rest. They seemed to be waiting for the others.</p>
+        <p>So I took out my Signalscope.</p>
+        <p>I heard the sound of a banjo, and following it, I found Riebeck.</p>
+        <p>I heard the sound of a drum, and following it, I found Chert.</p>
+        <p>Then came Gabbro's flute, and Feldspar's harmonica.</p>
+        <p>Their sounds once again found places of their own within this space where no planets remained.</p>
+        <p>I brought them back to the campfire one by one.</p>
+        <p>Deeper in the forest, I heard a sound I had never heard through my Signalscope before. There appeared the skeletons of Nomai. With their help, I found Solanum once again, as though those Nomai whose names I couldn't put to their remains had quietly guided us toward our reunion, so that we could bear witness together to what would happen next.</p>
+        <p>Solanum joined us at the campfire.</p>
+        <p>Finally, I found the deer person who had once been forgotten in the darkness by their own civilization—the Prisoner. They still seemed a little hesitant. Perhaps they still didn't know whether the civilization they represented ought to take part in what was unfolding before us.</p>
+        <p>I invited them to join us.</p>
+        <p>I looked at everyone sitting around the campfire: Esker, Riebeck, Chert, Gabbro, Feldspar, Solanum, and the Prisoner.</p>
+        <p>Some of them had once lived on the same planet as I did. Some had lived 280,000 years ago. And one had already been imprisoned in a world of their own making before the Nomai even arrived in this solar system. While this universe still existed, we had never been able to sit together like this and roast marshmallows.</p>
+        <p>Now the universe that had once separated us across different spaces and times was gone. I didn't know whether those before me were truly themselves or my memories of them. Just as I didn't know whether, when I first opened my four eyes, I had become a Hearthian or was dreaming about being one. Yet I was certain that my encounters with them across so many cycles of life and death had stirred a thousand feelings within me, and that the relationships between us were utterly real. That alone was enough. What did it matter whether the visitors in <em>Solaris</em> were materially real or not?</p>
+        <p>And the campfire before me still gave off heat, warming my lake-blue arms. I could still hear their voices, too.</p>
+        <p>I invited Esker to begin playing. Then Riebeck picked up their banjo, Chert struck their drum, Gabbro began playing the flute, and Feldspar the harmonica. Solanum began playing her instrument, too. Finally, the Prisoner joined in.</p>
+        <p>I heard the piece of music that had once been scattered across the solar system. In previous loops, I had pointed my Signalscope at different planets countless times, trying to hear one part of it more clearly. Now I no longer needed to point my Signalscope anywhere. I was sitting among them.</p>
+        <p>Those sounds, once coming from different spaces, different times, and even different civilizations, converged beside the campfire before me. For the first time, I heard the music in its entirety.</p>
+        <p>I looked up above the campfire. As they played, some indistinct pale-blue lights began slowly gathering in the smoke, quite unlike the fierce icy-blue light of the sun before it exploded. They constantly changed form, like a world that had yet to find a shape of its own.</p>
+        <p>Solanum seemed to be waiting for me to observe it. Perhaps this was what she had once wanted to know: what would happen after a Nomai clan, for whom the cosmos was home, finally reached the Eye of the Universe.</p>
+        <p>I knew that what we were about to witness might be the birth of another universe. Perhaps a universe without Timber Hearth, without the Nomai, a universe that would no longer belong to any one of us.</p>
+        <p>I looked at the Prisoner. Once, having glimpsed such a future, their civilization had tried to seal it forever outside the world they inhabited. Yet now the Prisoner was sitting here with us. Together, we were awaiting the arrival of a world without us.</p>
+        <p>For the last time, I picked up a marshmallow beside the campfire. No one was urging me to move on to the next place. There was nothing I needed to accomplish within twenty-two minutes. I didn't know how much time was left. Or perhaps, in this place, there was no longer any such thing as “how much time is left.” As long as I wished, it seemed I could listen to them play once more, watch the flames before me a little longer.</p>
+        <p>I looked one last time at everyone gathered around the campfire, then walked toward that sphere of light, still changing its shape. It was enormous, much like the planet Melancholia that destroys the Earth in the film <em>Melancholia</em>. I seemed to understand why the protagonist could remain so composed on the brink of Earth's destruction. Because this time, I, too, wanted to bear witness, together with the people in this game, to the passing of the old universe and welcome the birth of a new world.</p>
+        <p>I stepped into the sphere of light. White radiance gradually swallowed my vision, and I took a deep breath. I still didn't know what the victory condition of this game was, but I seemed to know what to write for my Sad Planets final. How small the body of a fish person is. Even if we ascend to the ninth heaven and pluck the moon from the sky, we can never match the vastness of the cosmos. Whether it is the boundless firmament or we, who are nothing special, all of us belong to the cycle of life and death. All we seek is this: to hear the Way in the morning, and be content to die in the evening. We live toward death, like the solitary penguin walking toward the mountains inland in <em>Encounters at the End of the World</em>. We are part of the process through which the universe is born anew, and so we need not be remembered by the new universe. We ask only that when the end comes, the moments we once spent seeking the Way might be there with us, as we welcome together the inevitable passing of one world into the next.</p>
+      </div>
+    </section>
+
+    <section class="chapter timeless" id="epilogue" aria-labelledby="heading-epilogue" hidden>
+      <header class="chapter-heading">
+        <span class="chapter-index" aria-hidden="true">∞</span>
+        <h2 id="heading-epilogue" lang="en" translate="no">14.3 Billion Years Later</h2>
+      </header>
+      <div class="prose" data-language="zh" lang="zh-Hans">
+        <p>视野渐渐被恢复。在一个遥远的、不属于我们的宇宙中，在一颗不知名的星球上，一些生物，正在森林中围绕着一堆篝火，它们似乎也在烤着什么东西。它们不知道 Nomai，不知道Hearthians，也不知道曾经有一位鹿人在漫长的黑暗中，为其他生命释放了一个来自宇宙的信号，甚至不知道，曾经有过另一个宇宙。然而，它们坐在一起，和我们一样。</p>
+        <p>梦醒了，在我眼前的是一份宇宙消亡与诞生的轮回故事，更是一次次探索答案、寻找意义的过程中，共同建立的见证。</p>
+      </div>
+      <div class="prose" data-language="en" lang="en" hidden>
+        <p>My vision gradually returned. In a distant universe that did not belong to us, on an unknown planet, some creatures were gathered around a campfire in a forest. They, too, seemed to be roasting something. They knew nothing of the Nomai, nothing of the Hearthians, nothing of the deer person who had once released a signal from the cosmos for other living beings in the long darkness. They didn't even know there had once been another universe. Yet they sat together, just as we had.</p>
+        <p>The dream was over. Before me lay a story of the recurring death and birth of universes, but more than that, a testament we had made together through our repeated explorations, our search for answers, and our search for meaning.</p>
+      </div>
+    </section>
+    </article>
+    <footer class="footer" id="story-footer" hidden>
+      <p lang="en" translate="no">Sad Planets · Creative Playthrough · 2026</p>
+      <a href="#top" id="restart">重新开始（清除阅读进度）</a>
+      <a href="../research/sad-planets.html" lang="en" translate="no">Back to Project</a>
+    </footer>
+  </main>
+  <script>
+  (() => {
+    'use strict';
+    // Five real minutes of active reading = twenty-two world minutes.
+    const REAL_MINUTES_PER_LOOP = 5;
+    const WORLD_SECONDS_PER_LOOP = 22 * 60;
+    const SPEED = WORLD_SECONDS_PER_LOOP / (REAL_MINUTES_PER_LOOP * 60);
+    const STORAGE_KEY = 'outer-wilds-reading-v2';
+    const LANGUAGE_KEY = 'outer-wilds-language';
+    let language='zh';
+    try{if(localStorage.getItem(LANGUAGE_KEY)==='en')language='en';}catch(e){}
+    const copy={
+      zh:{menu:'目录',start:'开始阅读',intro:'这篇叙事包含《Outer Wilds》及其 DLC 的完整剧透。这里的时间以自己的尺度流动，不是现实时间。每一轮结束时，你会回到起点，但已解锁的章节不会消失。读到章节末尾，才能解锁下一章。',pause:'暂停',resume:'继续',explore:'继续探索 · ',done:'阅读完成。',last:'故事的最后。',exit:'返回项目入口 ↓',finish:'结束这次旅程 ↓',unlocked:'下一章已解锁。',next:'继续 · ',question:'读完这一章了吗？',unlock:'解锁下一章 · ',progress:(n,total)=>'已解锁 '+n+' / '+total+' 章 · 轮回不会清除阅读记录',restart:'重新开始（清除阅读进度）',confirm:'重新开始会清除所有已解锁章节和轮回记录。确定吗？'},
+      en:{menu:'Chapters',start:'Begin reading',intro:'This narrative contains full spoilers for Outer Wilds and its DLC. Here, time flows at its own pace, independent of real-world time. At the end of each loop, you will return to the beginning, but unlocked chapters will remain. Reach the end of a chapter to unlock the next one.',pause:'Pause',resume:'Resume',explore:'Continue exploring · ',done:'Reading complete.',last:'The end of the story.',exit:'Return to the project entrance ↓',finish:'End this journey ↓',unlocked:'The next chapter is unlocked.',next:'Continue · ',question:'Have you finished this chapter?',unlock:'Unlock the next chapter · ',progress:(n,total)=>n+' / '+total+' chapters unlocked · Your progress survives each loop',restart:'Start over (clear reading progress)',confirm:'Starting over will clear all unlocked chapters and loop records. Are you sure?'}
+    };
+    const t=()=>copy[language];
+    const $ = id => document.getElementById(id);
+    const clock = $('clock'), value = $('clock-value'), number = $('loop-number');
+    const pause = $('pause'), menu = $('chapter-menu'), death = $('death-screen');
+    const main = $('top'), bar = document.querySelector('.topbar');
+    const sections = [...document.querySelectorAll('.chapter')];
+    const links = [...menu.querySelectorAll('a')];
+    const ids = sections.map(s => s.id);
+    const titles = sections.map(s => s.querySelector('h2').textContent);
+    const camp = ids.indexOf('campfire');
+    let elapsed=0, loop=1, paused=false, started=false, timeless=false, unlocked=0, finished=false;
+    try {
+      const state=JSON.parse(sessionStorage.getItem(STORAGE_KEY)||'null');
+      if(state && Number.isFinite(state.elapsed) && Number.isSafeInteger(state.loop)) {
+        elapsed=Math.max(0,Math.min(WORLD_SECONDS_PER_LOOP-.001,state.elapsed));
+        loop=Math.max(1,state.loop); paused=state.paused===true; started=state.started===true;
+        unlocked=Number.isInteger(state.unlocked)?Math.max(0,Math.min(sections.length-1,state.unlocked)):0;
+        timeless=state.timeless===true && unlocked>=camp;
+        finished=state.finished===true && unlocked===sections.length-1;
+      }
+    } catch(e) {}
+    let resetting=false, lastTick=performance.now(), lastSecond=-1, active=-1, queued=false;
+    function save(){try{sessionStorage.setItem(STORAGE_KEY,JSON.stringify({elapsed,loop,paused,started,timeless,unlocked,finished}));}catch(e){}}
+    // Keep the original chapter text intact. Each chapter ends with a physical reading gate.
+    const gates=sections.map((s,i)=>{
+      const gate=document.createElement('div');gate.className='gate';
+      const label=document.createElement('span');
+      const button=document.createElement('button');button.type='button';
+      gate.append(label,button);s.append(gate);
+      button.addEventListener('click',()=>{
+        if(resetting||i>unlocked)return;
+        // Reconcile the clock before unlocking so an expired loop cannot be bypassed.
+        tick();if(resetting)return;
+        if(i===sections.length-1){finished=true;renderProgress();save();$('story-footer').scrollIntoView({block:'end'});return;}
+        if(i===unlocked)unlocked=i+1;
+        renderProgress();go(i+1);save();
+      });
+      return {gate,label,button};
+    });
+    const locks=links.map((a,i)=>{
+      const lock=document.createElement('span');lock.className='nav-lock';a.append(lock);
+      a.addEventListener('click',e=>{e.preventDefault();if(i<=unlocked&&!resetting)go(i);});
+      return lock;
+    });
+    function renderProgress(){
+      sections.forEach((s,i)=>{
+        s.hidden=i>unlocked;
+        const a=links[i], locked=i>unlocked;
+        if(locked){a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.tabIndex=-1;}
+        else{a.setAttribute('href','#'+ids[i]);a.removeAttribute('aria-disabled');a.removeAttribute('tabindex');}
+        locks[i].textContent=locked?'🔒':i<unlocked||finished?'✓':'';
+        const {label,button}=gates[i];
+        if(i===sections.length-1){label.textContent=finished?t().done:t().last;button.textContent=finished?t().exit:t().finish;}
+        else if(i<unlocked){label.textContent=t().unlocked;button.textContent=t().next+titles[i+1]+' →';}
+        else{label.textContent=t().question;button.textContent=t().unlock+titles[i+1]+' →';}
+      });
+      $('resume').hidden=unlocked===0;
+      $('resume').textContent=t().explore+titles[unlocked]+' →';
+      $('progress-note').textContent=t().progress(unlocked+1,sections.length);
+      $('story-footer').hidden=!finished;
+    }
+    function renderLanguage(){
+      document.documentElement.lang=language==='en'?'en':'zh-Hans';
+      document.querySelectorAll('[data-language]').forEach(el=>el.hidden=el.dataset.language!==language);
+      const switcher=$('language-switch');
+      switcher.textContent=language==='en'?'中文':'EN';
+      switcher.lang=language==='en'?'zh-Hans':'en';
+      switcher.setAttribute('aria-label',language==='en'?'切换为中文 / Switch to Chinese':'Switch to English / 切换为英文');
+      $('menu-label').textContent=t().menu;
+      $('story-intro').textContent=t().intro;
+      $('start-label').textContent=t().start;
+      $('restart').textContent=t().restart;
+      renderProgress();showClock();
+    }
+    function captureReadingPosition(){
+      const line=bar.getBoundingClientRect().bottom+Math.min(110,innerHeight*.16);
+      const candidates=[...document.querySelectorAll('.hero, .chapter:not([hidden]), .chapter:not([hidden]) .chapter-heading, .chapter:not([hidden]) .prose:not([hidden]) p, .chapter:not([hidden]) .gate, #story-footer:not([hidden])')];
+      let node=candidates[0];
+      for(const el of candidates){if(el.getBoundingClientRect().top<=line)node=el;else break;}
+      const rect=node.getBoundingClientRect();
+      const fraction=Math.max(0,Math.min(1,(line-rect.top)/Math.max(1,rect.height)));
+      const paragraph=node.matches('.prose p');
+      const sec=node.closest('.chapter');
+      return {node,paragraph,sec,index:paragraph?[...node.parentElement.children].indexOf(node):-1,fraction,offset:rect.top-line,atTop:window.scrollY<2};
+    }
+    function restoreReadingPosition(pos){
+      if(pos.atTop){jumpTop();return;}
+      const node=pos.paragraph?pos.sec.querySelector('.prose[data-language="'+language+'"]').children[pos.index]:pos.node;
+      const line=bar.getBoundingClientRect().bottom+Math.min(110,innerHeight*.16);
+      const rect=node.getBoundingClientRect();
+      const targetOffset=pos.paragraph&&pos.offset<=0?pos.fraction*rect.height:-pos.offset;
+      window.scrollTo({top:window.scrollY+rect.top+targetOffset-line,left:0,behavior:'instant'});
+    }
+    $('language-switch').addEventListener('click',()=>{
+      if(resetting)return;
+      tick();if(resetting)return;
+      const pos=captureReadingPosition();
+      language=language==='zh'?'en':'zh';
+      try{localStorage.setItem(LANGUAGE_KEY,language);}catch(e){}
+      renderLanguage();restoreReadingPosition(pos);locate();save();
+    });
+    function showClock(){
+      const remaining=Math.max(0,Math.ceil(WORLD_SECONDS_PER_LOOP-elapsed));
+      if(remaining!==lastSecond){
+        const m=Math.floor(remaining/60),s=remaining%60;
+        value.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+        value.dateTime=`PT${m}M${s}S`;lastSecond=remaining;
+      }
+      number.textContent=String(loop).padStart(2,'0');
+      document.documentElement.style.setProperty('--loop-progress',Math.min(1,elapsed/WORLD_SECONDS_PER_LOOP));
+      clock.hidden=!started||timeless;
+      document.body.dataset.ending=String(started&&!timeless&&remaining<=90);
+      pause.textContent=paused?t().resume:t().pause;pause.setAttribute('aria-pressed',String(paused));
+    }
+    function setHash(hash){try{history.replaceState(null,'',location.pathname+location.search+hash);}catch(e){}}
+    function jumpTop(){
+      // Explicit instant scrolling overrides the stylesheet's smooth-scroll behavior.
+      window.scrollTo({top:0,left:0,behavior:'instant'});
+    }
+    function newLoop(){
+      if(resetting||timeless)return;
+      resetting=true;elapsed=WORLD_SECONDS_PER_LOOP;showClock();menu.open=false;
+      death.hidden=false;main.inert=true;bar.inert=true;
+      // Save the new loop immediately; a refresh during the transition cannot revive the old one.
+      loop++;elapsed=0;paused=false;setHash('');save();
+      jumpTop();document.body.dataset.phase='intro';
+      setTimeout(()=>{
+        jumpTop();death.hidden=true;main.inert=false;bar.inert=false;resetting=false;
+        lastTick=performance.now();showClock();locate();save();
+      },1550);
+    }
+    function tick(){
+      const now=performance.now(),delta=(now-lastTick)/1000;lastTick=now;
+      if(!started||timeless||paused||resetting||document.hidden||delta<0||delta>5)return;
+      elapsed+=delta*SPEED;
+      if(elapsed>=WORLD_SECONDS_PER_LOOP){newLoop();return;}
+      showClock();
+    }
+    function enterTimeless(){if(timeless)return;timeless=true;paused=false;showClock();save();}
+    function go(i){
+      if(resetting||i<0||i>unlocked)return;
+      tick();if(resetting)return;
+      menu.open=false;
+      if(!started){started=true;lastTick=performance.now();}
+      if(i>=camp)enterTimeless();
+      showClock();setHash('#'+ids[i]);
+      sections[i].scrollIntoView({block:'start',behavior:'instant'});
+      locate();save();
+    }
+    function locate(){
+      if(resetting)return;
+      const line=bar.getBoundingClientRect().bottom+Math.min(190,innerHeight*.26);
+      let i=-1;
+      for(let n=0;n<=unlocked;n++){if(sections[n].getBoundingClientRect().top<=line)i=n;else break;}
+      if(i>=0&&!started){started=true;lastTick=performance.now();showClock();save();}
+      if(i>=camp&&!timeless){tick();if(resetting)return;enterTimeless();}
+      document.body.dataset.phase=i<0?'intro':i===camp?'campfire':i>camp?'epilogue':'timed';
+      if(i!==active){active=i;links.forEach((a,n)=>{if(n===i)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+    }
+    function scheduleLocate(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;locate();});}}
+    function handleHash(){
+      if(resetting)return;
+      const hash=location.hash.slice(1),i=ids.indexOf(hash);
+      if(i>=0){if(i<=unlocked)go(i);else{setHash('');jumpTop();locate();}}
+      else if(hash==='top'){jumpTop();locate();}
+    }
+    pause.addEventListener('click',()=>{tick();if(resetting||timeless)return;paused=!paused;lastTick=performance.now();showClock();save();});
+    document.querySelector('.start').addEventListener('click',e=>{e.preventDefault();go(0);});
+    $('resume').addEventListener('click',()=>go(unlocked));
+    document.querySelector('.brand > a').addEventListener('click',e=>{e.preventDefault();if(resetting)return;menu.open=false;setHash('');jumpTop();locate();});
+    $('restart').addEventListener('click',e=>{
+      e.preventDefault();if(resetting)return;
+      if(!window.confirm(t().confirm))return;
+      elapsed=0;loop=1;paused=false;started=false;timeless=false;unlocked=0;finished=false;active=-1;
+      lastTick=performance.now();renderProgress();setHash('');jumpTop();showClock();locate();save();
+    });
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false;});
+    document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false;});
+    document.addEventListener('visibilitychange',()=>{lastTick=performance.now();save();});
+    window.addEventListener('pagehide',save);
+    window.addEventListener('pageshow',()=>{lastTick=performance.now();scheduleLocate();});
+    window.addEventListener('scroll',scheduleLocate,{passive:true});
+    window.addEventListener('resize',scheduleLocate,{passive:true});
+    window.addEventListener('hashchange',handleHash);
+    if('ResizeObserver'in window)new ResizeObserver(scheduleLocate).observe(main);
+    renderLanguage();handleHash();locate();setInterval(tick,200);setInterval(save,1000);
+  })();
+  </script>
+</body>
+</html>
