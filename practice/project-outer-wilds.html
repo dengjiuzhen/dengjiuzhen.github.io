@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A gameful reading experience by Jiuzhen Deng, based on Outer Wilds and developed for Sad Planets, Fall 2026.">
+<title>Outer Wilds: Gameful Boundary of Non-existence | Jiuzhen Deng</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/project.css">
+<style>
+body.ow-page{min-width:0;overflow-x:hidden;background:var(--bg,#100c19);color:var(--text-main,#f1edf8)}
+.ow-page *{box-sizing:border-box}
+.ow-page main.project-container{display:flex;flex-direction:column;align-items:center;max-width:none;width:100%;padding:100px 20px 80px;margin:0 auto;gap:60px;scroll-snap-type:none}
+.ow-page .project-card{justify-content:flex-start;align-items:stretch;text-align:left;gap:20px;background:var(--bg-soft,#1a1525);color:var(--text-main,#f1edf8)}
+.ow-page .project-card>*{min-width:0;max-width:100%;margin-inline:0;text-align:left}
+.ow-page .project-card h1.project-title,.ow-page .project-card h2.project-title{font-size:38px;line-height:1.2;letter-spacing:-.025em;margin:0;width:100%;max-width:100%;text-align:left}
+.ow-page .project-card p,.ow-page .project-card h3,.ow-page .project-card figcaption{white-space:normal;overflow-wrap:break-word;text-align:left;margin:0;max-width:none}
+.ow-page .project-card p{font-size:17px;line-height:1.6}
+.ow-page .project-card h3{font-size:21px;line-height:1.3;color:var(--blue-accent,#a7b1ff);margin:0 0 8px}
+.ow-page .project-center{margin-right:0}
+.ow-page .nav-inner{max-width:900px}
+.ow-page .ow-eyebrow{font-size:12px!important;letter-spacing:.15em;text-transform:uppercase;color:var(--blue-accent,#a7b1ff)}
+.ow-page .ow-subtitle{font-size:20px!important;color:var(--text-dim,#bdb4cd);line-height:1.4!important}
+.ow-page .ow-lead{font-size:20px!important;line-height:1.55!important;color:var(--text-dim,#bdb4cd)}
+.ow-meta{display:flex;flex-wrap:wrap;gap:8px}
+.ow-meta span{padding:6px 12px;border:1px solid #a7b1ff50;border-radius:30px;font-size:12px;color:var(--text-dim,#bdb4cd)}
+.ow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:center;min-height:0;width:100%}
+.ow-grid.hero{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px}
+.ow-grid.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.ow-grid.fill{flex:1 1 0}
+.ow-stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.ow-panel{border:1px solid #ffffff20;border-radius:14px;background:#ffffff06;padding:20px;min-width:0}
+.ow-panel .ow-number{font:600 12px/1.4 system-ui,sans-serif!important;color:var(--pink-accent,#e79beb);letter-spacing:.15em;margin-bottom:14px!important}
+.ow-page .ow-small,.ow-page .ow-small p{font-size:14px!important;line-height:1.55!important;color:var(--text-dim,#bdb4cd)}
+.ow-page .ow-note{font-size:13px!important;line-height:1.5!important;color:var(--text-dim,#bdb4cd)}
+.ow-actions{display:flex;align-items:flex-start;flex-wrap:wrap;gap:10px}
+.ow-page a.ow-link,.ow-page button.ow-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:9px;border:1px solid #a7b1ff80;color:#e6eaff;background:#a7b1ff12;text-decoration:none;font:600 15px/1.4 system-ui,sans-serif;cursor:pointer}
+.ow-page a.ow-link:hover,.ow-page button.ow-link:hover{background:#a7b1ff28}
+.ow-page .ow-link.secondary{background:transparent;border-color:#ffffff36;font-weight:500}
+.ow-page a:focus-visible,.ow-page button:focus-visible{outline:2px solid #a7b1ff;outline-offset:4px}
+.ow-figure{margin:0;min-width:0;width:100%}
+.ow-image{display:flex;align-items:center;justify-content:center;width:100%;height:var(--image-height,230px);padding:0;overflow:hidden;border:1px solid #ffffff20;border-radius:12px;background:#090b13;color:#b9b5cb;cursor:zoom-in;position:relative;text-decoration:none}
+.ow-image img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .2s}
+.ow-image:not(.missing):hover img{transform:scale(1.025)}
+.ow-image.missing{cursor:default;background:repeating-linear-gradient(135deg,#ffffff06 0 12px,#ffffff02 12px 24px)}
+.ow-image.missing img{display:none}
+.ow-missing{display:none;text-align:center;padding:12px;font:12px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+.ow-image.missing .ow-missing{display:block}
+.ow-page .ow-figure figcaption{font-size:13px;line-height:1.45;color:var(--text-dim,#bdb4cd);margin-top:8px}
+.ow-figure figcaption strong{display:block;color:#f3efff;font-size:15px;margin-bottom:3px}
+.ow-hero-image{--image-height:300px}
+.ow-manuscripts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-content:center;min-height:0;flex:1 1 0}
+.ow-manuscripts .ow-image{--image-height:178px;background:#11101a}
+.ow-manuscripts .ow-figure figcaption{margin-top:5px}
+.ow-compact-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;align-content:center;flex:1 1 0;min-height:0}
+.ow-compact-gallery .ow-image{--image-height:180px}
+.ow-clock-diagram{padding:20px;border:1px solid #ffffff25;border-radius:14px;background:#080b12;display:flex;flex-direction:column;gap:19px}
+.ow-clock-line{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;text-align:center}
+.ow-clock-value{font:600 37px/1.2 ui-monospace,monospace;color:#b6e0d9;text-align:center}
+.ow-clock-label{font:12px/1.5 system-ui,sans-serif;color:#bcb8c9;text-align:center;margin-top:4px}
+.ow-track{height:8px;background:#343645;border-radius:8px;overflow:hidden;position:relative}
+.ow-track::before{content:'';display:block;width:100%;height:100%;background:linear-gradient(90deg,#a8d9d0,#d7a274,#e7a39d)}
+.ow-ticks{display:flex;justify-content:space-between;gap:8px;font:12px/1.5 ui-monospace,monospace;color:#c5c1d1}
+.ow-loop-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:stretch}
+.ow-loop-steps div{border:1px solid #ffffff24;border-radius:9px;padding:12px;font-size:14px;line-height:1.45;text-align:center}
+.ow-page .ow-spoiler{color:#f3b7a5;font-size:13px!important;line-height:1.5!important;border-left:2px solid #dca088;padding:7px 12px;background:#dca0880a}
+.ow-page .ow-reflection{border-left:3px solid #a7b1ff80;padding:13px 20px;background:#a7b1ff09;font-size:20px!important;line-height:1.6!important}
+.ow-page .ow-warm{border-color:#e7b57942}
+.ow-page .ow-warm h3{color:#efbd88}
+.ow-page .ow-credit{border-top:1px solid #ffffff20;padding-top:10px;font-size:13px!important;line-height:1.5!important;color:var(--text-dim,#bdb4cd)}
+.ow-dialog{width:min(1000px,calc(100vw - 28px));max-height:92vh;overflow:auto;padding:20px;border-radius:16px;border:1px solid #a7b1ff66;background:#151020;color:#f3efff;box-shadow:0 20px 80px #0009}
+.ow-dialog::backdrop{background:#000c;backdrop-filter:blur(4px)}
+.ow-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.ow-dialog h2{font-size:20px;line-height:1.3;margin:0}
+.ow-close{padding:5px 12px;border:1px solid #ffffff50;background:transparent;border-radius:20px;color:white;cursor:pointer;font-size:22px}
+.ow-dialog img{display:block;width:100%;max-height:72vh;object-fit:contain;margin:auto}
+.ow-dialog p{color:#c5bfd3;font-size:14px;margin:12px 0 0;line-height:1.6}
+.ow-dialog .ow-doc{display:block;width:100%;height:70vh;border:0;background:#fff}
+@media(max-width:560px){.ow-page .nav-inner{overflow-x:auto;gap:16px;white-space:nowrap;scrollbar-width:none}.ow-page .project-topbar{padding:8px 12px;grid-template-columns:1fr auto}.ow-page .project-center{justify-self:end}.ow-page .project-topbar .button{font-size:12px;padding:8px 10px}.ow-page .coin-ui{right:10px;padding:6px 10px;font-size:12px}.ow-page main.project-container{padding:82px 12px 48px;gap:28px}}
+@media(prefers-reduced-motion:reduce){.ow-image img{transition:none}}
+/* When JavaScript is unavailable, preserve readable cards. */
+.ow-page main.project-container>section.project-card{height:auto;min-height:0;aspect-ratio:auto;overflow:visible}
+
+.ow-route{display:flex;flex-direction:column;gap:6px;align-items:stretch;justify-content:center}
+.ow-route>div{position:relative;border:1px solid #a7b1ff40;border-radius:10px;padding:10px 14px;background:#a7b1ff09;display:grid;gap:3px}
+.ow-route>div>span{position:absolute;right:12px;top:10px;font-size:12px;color:var(--blue-accent,#a7b1ff)}
+.ow-route strong{font-size:17px;font-weight:600;color:var(--text-main,#f1edf8)}
+.ow-route small{font-size:12px;color:var(--text-dim,#bdb4cd)}
+.ow-route-arrow{text-align:center;font-size:16px;line-height:1;color:var(--blue-accent,#a7b1ff)}
+.ow-campfire-diagram .ow-clock-value:last-of-type{color:#efbd88}
+.ow-campfire-diagram{border-color:#e7b57942}
+.ow-final-panel{display:flex;flex-direction:column;gap:12px}
+.ow-works{display:flex;flex-direction:column;gap:15px;flex:1;justify-content:center}
+.ow-page .ow-works p{font-size:16px;line-height:1.5;padding-left:20px;text-indent:-20px}
+.ow-works a{color:var(--blue-accent,#a7b1ff);overflow-wrap:anywhere}
+</style>
+</head>
+<body class="ow-page">
+<nav class="nav" aria-label="Main navigation"><div class="nav-inner">
+<a href="../lobby.html">Lobby</a><a href="../studio.html">Studio</a><a href="../library.html">Library</a><a href="../collection.html">Collection</a><a href="../cafe.html">Café</a><a href="../about.html">About</a>
+</div></nav>
+<div class="project-topbar"><div class="project-back"><a class="button" href="../studio.html">← Projects</a></div><div class="project-center"><a class="button" href="../assets/Outer_Wilds_FanFiction_index.html" target="_blank" rel="noopener">Experience the Project ↗</a></div></div>
+<div class="coin-ui">⏱ <span id="time">0.00</span> ⬤</div>
+<main class="project-container">
+<section class="project-card" aria-labelledby="ow-title">
+<p class="ow-eyebrow">Gameful Reading Experience / Experimental Narrative / 2026</p>
+<h1 class="project-title" id="ow-title">Outer Wilds: Gameful Boundary of Non-existence</h1>
+<p class="ow-subtitle" lang="zh-Hans">星际拓荒·遨游不存在的天涯</p>
+<div class="ow-meta"><span>Sad Planets · Fall 2026</span><span>Creative Writing</span><span>Interaction Design</span><span>Critical Game Studies</span></div>
+<div class="ow-grid hero fill">
+<figure class="ow-figure ow-hero-image" data-file="Outer_Wilds_Web_Home.png" data-title="Interactive reading experience" data-caption="The opening screen of my bilingual reading website."></figure>
+<div class="ow-stack"><h3>Project Concept</h3><p>I wrote a first-person fan fiction based on a playthrough of <em>Outer Wilds</em> and <em>Echoes of the Eye</em>, exploring how meaning emerges through encounters with an indifferent universe and how the experience of gathering together can remain meaningful at the boundary of its extinction.</p><p class="ow-small">The story takes the form of a bilingual interactive reading website whose time flows according to its own temporal scale.</p><div class="ow-actions"><a class="ow-link" href="../assets/Outer_Wilds_FanFiction_index.html" target="_blank" rel="noopener">Enter the experience ↗</a></div><p class="ow-spoiler">Spoiler warning: the experience and the following documentation discuss the ending of the game and its DLC.</p></div>
+</div>
+</section>
+<section class="project-card" aria-labelledby="ow-concept">
+<h2 class="project-title" id="ow-concept">Conceptual Framework — Three Boundaries</h2>
+<p class="ow-lead">How can the experience of a gathering remain meaningful even as the world in which its relationships were formed ceases to exist?</p>
+<div class="ow-grid three fill">
+<article class="ow-panel"><p class="ow-number">01 / TEMPORAL</p><h3>Temporal Boundary</h3><p>The 22-minute loop turns death into another beginning. Repeated opportunities to explore raise a question: where does meaning lie when time appears unlimited?</p></article>
+<article class="ow-panel"><p class="ow-number">02 / ONTOLOGICAL</p><h3>Ontological Boundary</h3><p>Encounters with Solanum and the Prisoner complicate the distinction between existence and non-existence. Their presence at the campfire is made possible through prior encounters.</p></article>
+<article class="ow-panel"><p class="ow-number">03 / EXPERIENTIAL</p><h3>Experiential Boundary</h3><p>Drawing on the porous magic circle (Pearce and Artemesia), I consider how the game world's rules and relationships affect me as a player living beyond the game.</p></article>
+</div>
+<p class="ow-reflection">These three gameful boundaries converge in the final campfire scene.</p>
+<p class="ow-note">Game references: <em>Outer Wilds</em> (2019) and <em>Echoes of the Eye</em> (2021). See Works Cited for the theoretical sources.</p>
+</section>
+<section class="project-card" aria-labelledby="ow-narrative">
+<h2 class="project-title" id="ow-narrative">Narrative Development — From Play to Writing</h2>
+<p class="ow-lead">I retrace a representative journey toward the ending, including the encounters that make the final gathering possible.</p>
+<div class="ow-grid fill">
+<div class="ow-route" aria-label="Conceptual narrative structure"><div><span>01</span><strong>Awakening</strong><small>Repetition and exploration</small></div><span class="ow-route-arrow" aria-hidden="true">↓</span><div><span>02</span><strong>Encounters</strong><small>Traces of other civilizations</small></div><span class="ow-route-arrow" aria-hidden="true">↓</span><div><span>03</span><strong>Ending the loop</strong><small>Accepting the unknown</small></div><span class="ow-route-arrow" aria-hidden="true">↓</span><div><span>04</span><strong>Gathering</strong><small>Witnessing and shared memory</small></div></div>
+<div class="ow-stack"><div><h3>Awakening &amp; Repetition</h3><p>Writing from the protagonist's perspective, I move between being a player and becoming a Hearthian who experiences death and awakening repeatedly. The uncanny experience of a shared anomaly recalls Blackwood’s <em>The Willows</em>.</p></div><div><h3>Encountering the Unknown</h3><p>The Nomai and the deerfolk-like civilization offer contrasting responses to the unknown: seeking connections, or retreating into a familiar world (Konior).</p></div><div><h3>Choosing to End the Loop</h3><p>The decision to relinquish a technological means of escaping death becomes a refusal to follow the deerfolk civilization's path, echoing the limits of technological control in Forster’s “The Machine Stops.”</p></div></div>
+</div>
+<p class="ow-small">The narrative incorporates reflections from Sad Planets alongside Chinese literary allusions and my own affective experience of playing the game.</p>
+</section>
+<section class="project-card" aria-labelledby="ow-drafts">
+<h2 class="project-title" id="ow-drafts">Creative Process — Handwritten Manuscripts</h2>
+<p class="ow-lead">The story was developed in Chinese by hand before being translated into a digital, bilingual reading experience. Select a page to view it in full.</p>
+<div class="ow-manuscripts" id="ow-manuscripts"></div>
+<p class="ow-note">Original Chinese writing and manuscript documentation by Jiuzhen (Sise) Deng.</p>
+</section>
+<section class="project-card" aria-labelledby="ow-time">
+<h2 class="project-title" id="ow-time">Designing Temporality — 22 Minutes</h2>
+<p class="ow-lead">Instead of reproducing the game's duration literally, I translate the 22-minute loop into a consistent temporal scale for reading.</p>
+<div class="ow-grid fill"><div class="ow-stack">
+<div class="ow-clock-diagram"><div class="ow-clock-line"><div><div class="ow-clock-value">08:00</div><div class="ow-clock-label">Real-world time</div></div><span aria-hidden="true">↔</span><div><div class="ow-clock-value">22:00</div><div class="ow-clock-label">Narrative time</div></div></div><div class="ow-track" aria-hidden="true"></div><div class="ow-ticks"><span>22:00</span><span>11:00</span><span>00:00</span></div><p class="ow-small">1 real second = 2.75 narrative seconds</p></div>
+<h3>Why Eight Minutes?</h3><p>I chose a fixed eight-minute real-world loop as a reading-scale approximation, rather than changing the duration according to individual chapters. The same temporal constraint follows the reader through the journey.</p></div>
+<div class="ow-stack"><figure class="ow-figure" style="--image-height:230px" data-file="Outer_Wilds_Code_Timer.png" data-title="Programming the temporal scale" data-caption="JavaScript: 480 real seconds map to 1,320 narrative seconds."></figure><div class="ow-panel"><h3>Supernova &amp; Reset</h3><p class="ow-small">At 00:00, the website reaches its temporal boundary and returns the reader to the beginning. The design translates the recurring supernova in <em>Outer Wilds</em> into a reading mechanic.</p></div></div></div>
+<p class="ow-note">The eight-minute duration is a design decision, not a measured reading-speed result.</p>
+</section>
+<section class="project-card" aria-labelledby="ow-mechanics">
+<h2 class="project-title" id="ow-mechanics">Gameful Reading — Repetition &amp; Progression</h2>
+<p class="ow-small">The website does not reset the reader's accumulated chapter access when it resets the loop.</p>
+<div class="ow-compact-gallery">
+<figure class="ow-figure" data-file="Outer_Wilds_Web_Reading.png" data-title="01 · Read" data-caption="The clock continues as the reader moves through the narrative."></figure>
+<figure class="ow-figure" data-file="Outer_Wilds_Web_Countdown.png" data-title="02 · Approach the boundary" data-caption="The countdown changes appearance as the loop approaches its end."></figure>
+<figure class="ow-figure" data-file="Outer_Wilds_Web_Supernova.png" data-title="03 · Begin again" data-caption="A brief death transition returns the reader to the top of the page."></figure>
+<figure class="ow-figure" data-file="Outer_Wilds_Web_Unlock.png" data-title="04 · Continue exploring" data-caption="Finishing a chapter and selecting its gate unlocks the next; unlocked chapters survive the loop."></figure>
+</div>
+<p class="ow-note">Time cannot be manually paused. Reading progression and temporal progression are distinct systems.</p>
+</section>
+<section class="project-card" aria-labelledby="ow-interface">
+<h2 class="project-title" id="ow-interface">From Manuscript to Interface</h2>
+<p class="ow-lead">A text-centered reading interface preserves the original Chinese narrative while making it accessible in English.</p>
+<div class="ow-grid fill"><div class="ow-stack"><figure class="ow-figure" style="--image-height:200px" data-file="Outer_Wilds_Web_English.png" data-title="Bilingual reading" data-caption="Switch between Chinese and English without deliberately restarting the loop."></figure><figure class="ow-figure" style="--image-height:200px" data-file="Outer_Wilds_Web_Citation.png" data-title="Interactive references" data-caption="Select a superscript to reveal its literary or theoretical source in a dismissible dialog."></figure></div><div class="ow-stack"><div><h3>Language &amp; Translation</h3><p>The original Chinese writing is retained alongside an English translation assisted by G (ChatGPT, OpenAI). The interface attempts to preserve the reading position across language changes.</p></div><div><h3>Literary Intertextuality</h3><p>Chinese poetry, literary allusions, course readings and other cultural references are incorporated into the protagonist's reflection. Source dialogs make these references available without turning the narrative into an academic essay.</p></div><div><h3>Reading Environment</h3><p>A restrained, dark visual environment foregrounds the text and the passage of time.</p></div></div></div>
+</section>
+<section class="project-card ow-warm" aria-labelledby="ow-gathering">
+<h2 class="project-title" id="ow-gathering">Gathering Beyond Existence</h2>
+<p class="ow-lead">At the final campfire, the three boundaries converge. The countdown disappears.</p>
+<div class="ow-grid fill"><div class="ow-clock-diagram ow-campfire-diagram"><div class="ow-clock-label">BEFORE THE FINAL CHAPTER</div><div class="ow-clock-value">22:00 → 00:00</div><div class="ow-track" aria-hidden="true"></div><div class="ow-clock-label">↓ ENTER THE GATHERING ↓</div><div class="ow-clock-value">— : —</div><div class="ow-clock-label">Time is no longer counted.</div></div><figure class="ow-figure" style="--image-height:285px" data-file="Outer_Wilds_Web_Campfire.png" data-title="The final gathering in the reading experience" data-caption="The timer is removed and the interface becomes warmer as the narrative enters the campfire chapter."></figure></div>
+<p>The gathering does not depend on the continuity of a shared physical world. In my reading experience, removing the temporal constraint allows the reader to remain with the characters without considering how much time is left.</p>
+<p class="ow-small">This is a suspension of the experience of termination, rather than a denial that the universe ends.</p>
+</section>
+<section class="project-card" aria-labelledby="ow-outcome">
+<h2 class="project-title" id="ow-outcome">Final Outcome &amp; Reflection</h2>
+<div class="ow-grid hero fill"><div class="ow-panel ow-final-panel"><p class="ow-eyebrow">A Gameful Reading Experience</p><h3>From repetition to gathering</h3><div class="ow-route"><div><strong>Play</strong><small>Explore and encounter</small></div><span class="ow-route-arrow" aria-hidden="true">↓</span><div><strong>Write</strong><small>Reflect and reimagine</small></div><span class="ow-route-arrow" aria-hidden="true">↓</span><div><strong>Read</strong><small>Experience time and its disappearance</small></div></div></div><div class="ow-stack"><h3>Gameful Boundary of Non-existence</h3><p>I use this term to describe a space of experience in which a player encounters the extinction of a world without immediately losing the affective relationships formed within it.</p><p>The project asks how witnessing, memory and encounters across civilizations can make meaning even when the continuity of existence is no longer possible.</p><div class="ow-actions"><a class="ow-link" href="../assets/Outer_Wilds_FanFiction_index.html" target="_blank" rel="noopener">Read the story ↗</a><a class="ow-link secondary" href="../assets/Outer_Wilds_Rationale.pdf" target="_blank" rel="noopener">Read the rationale ↗</a></div><p class="ow-spoiler">Both works contain major spoilers for the game and its DLC.</p></div></div>
+<p class="ow-credit">Jiuzhen (Sise) Deng · Sad Planets, Fall 2026 · Professors Dominic Pettman and Eugene Thacker · Original Chinese writing, concept and interaction design by the author; English story translation assisted by G (ChatGPT, OpenAI). Based on <em>Outer Wilds</em> (2019) and <em>Echoes of the Eye</em> (2021), developed by Mobius Digital and published by Annapurna Interactive. Unofficial fan work.</p>
+</section>
+<section class="project-card" aria-labelledby="ow-sources">
+<h2 class="project-title" id="ow-sources">Works Cited</h2>
+<p class="ow-small">References from the accompanying critical rationale. Literary sources quoted within the story are documented separately through its interactive notes.</p>
+<div class="ow-works">
+<p>Blackwood, Algernon. <em>The Willows.</em> 1907. Project Gutenberg, 2004, <a href="https://www.gutenberg.org/ebooks/11438" target="_blank" rel="noopener">www.gutenberg.org/ebooks/11438</a>.</p>
+<p>Forster, E. M. “The Machine Stops.” <em>The Oxford and Cambridge Review</em>, Nov. 1909.</p>
+<p>Konior, Bogna. <em>The Dark Forest Theory of the Internet.</em> Flugschriften, 2020.</p>
+<p><em>Outer Wilds.</em> Developed by Mobius Digital, Annapurna Interactive, 2019.</p>
+<p><em>Outer Wilds: Echoes of the Eye.</em> Developed by Mobius Digital, Annapurna Interactive, 2021.</p>
+<p>Pearce, Celia, and Artemesia. <em>Communities of Play: Emergent Cultures in Multiplayer Games and Virtual Worlds.</em> MIT Press, 2009.</p>
+</div>
+<p class="ow-credit">Visual documentation: screenshots of my interactive reading website, my handwritten drafts, and my implementation code. Diagrams are original visualizations of the project’s narrative and interaction design. No in-game screenshots are used on this page.</p>
+</section>
+</main>
+<dialog class="ow-dialog" id="ow-lightbox" aria-labelledby="ow-dialog-title"><div class="ow-dialog-head"><h2 id="ow-dialog-title">Image</h2><button class="ow-close" type="button" aria-label="Close image">×</button></div><img id="ow-dialog-img" alt=""><p id="ow-dialog-caption"></p></dialog>
+<script>
+(()=>{'use strict';
+// Update this number to the total number of manuscript photos (1–6 per card).
+const DRAFT_COUNT = 6;
+const ASSETS='../assets/';
+const root=document.querySelector('main.project-container');
+const initial=document.getElementById('ow-manuscripts');
+function draftFigure(n){const f=document.createElement('figure');f.className='ow-figure';f.dataset.file=`Outer_Wilds_Draft_${String(n).padStart(2,'0')}.jpg`;f.dataset.title=`Manuscript · ${String(n).padStart(2,'0')}`;f.dataset.caption='Original handwritten Chinese draft.';return f;}
+for(let n=1;n<=Math.min(DRAFT_COUNT,6);n++)initial.append(draftFigure(n));
+let previous=initial.closest('section');
+for(let start=7;start<=DRAFT_COUNT;start+=6){const section=document.createElement('section');section.className='project-card';const title=document.createElement('h2');title.className='project-title';title.id=`ow-drafts-${start}`;title.textContent='Creative Process — Manuscripts (continued)';section.setAttribute('aria-labelledby',title.id);const grid=document.createElement('div');grid.className='ow-manuscripts';for(let n=start;n<Math.min(start+6,DRAFT_COUNT+1);n++)grid.append(draftFigure(n));section.append(title,grid);previous.after(section);previous=section;}
+const dialog=document.getElementById('ow-lightbox'),large=document.getElementById('ow-dialog-img'),heading=document.getElementById('ow-dialog-title'),caption=document.getElementById('ow-dialog-caption');let opener=null;
+function renderFigure(figure){const {file,title,caption:description}=figure.dataset;const button=document.createElement('button');button.type='button';button.className='ow-image';button.setAttribute('aria-label',`Enlarge ${title}`);const img=document.createElement('img');img.alt=title;img.decoding='async';const fallback=document.createElement('span');fallback.className='ow-missing';fallback.textContent=`Image pending: ${file}`;const cap=document.createElement('figcaption');const strong=document.createElement('strong');strong.textContent=title;cap.append(strong,document.createTextNode(description));button.append(img,fallback);figure.append(button,cap);img.addEventListener('error',()=>{button.classList.add('missing');button.disabled=true;button.setAttribute('aria-label',`Image pending: ${file}`);});button.addEventListener('click',()=>{if(button.disabled)return;opener=button;heading.textContent=title;caption.textContent=description;large.alt=title;large.src=ASSETS+file;if(typeof dialog.showModal==='function'){dialog.showModal();dialog.querySelector('button').focus();}else window.open(ASSETS+file,'_blank','noopener');});img.src=ASSETS+file;}
+root.querySelectorAll('figure[data-file]').forEach(renderFigure);
+dialog.querySelector('.ow-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});dialog.addEventListener('close',()=>{large.removeAttribute('src');if(opener&&opener.isConnected)opener.focus();});
+})();
+</script>
+<script src="../js/main.js"></script>
+<script src="../js/project-slide-scale.js"></script>
+</body>
+</html>
