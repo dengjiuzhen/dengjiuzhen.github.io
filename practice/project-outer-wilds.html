@@ -49,9 +49,12 @@ body.ow-page{min-width:0;overflow-x:hidden;background:var(--bg,#100c19);color:va
 .ow-page .ow-figure figcaption{font-size:13px;line-height:1.45;color:var(--text-dim,#bdb4cd);margin-top:8px}
 .ow-figure figcaption strong{display:block;color:#f3efff;font-size:15px;margin-bottom:3px}
 .ow-hero-image{--image-height:300px}
-.ow-manuscripts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;align-content:center;align-items:center;min-height:0;flex:1 1 0;width:100%;max-width:690px!important;margin-inline:auto!important}
-.ow-manuscript-tile{margin:0;min-width:0;aspect-ratio:3/4;overflow:hidden;background:#15131a;position:relative}
-.ow-manuscript-tile img{display:block;width:100%;height:100%;object-fit:cover;filter:blur(1.5px);transform:scale(1.035);pointer-events:none;user-select:none}
+/* Manuscripts: a compact, non-interactive contact sheet. */
+.ow-manuscript-layout{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:32px;align-items:center;min-height:0;flex:1 1 0;width:100%}
+.ow-manuscript-intro{display:flex;flex-direction:column;gap:22px;min-width:0;align-self:center}
+.ow-manuscripts{display:grid;grid-template-columns:repeat(var(--draft-cols,3),minmax(0,1fr));gap:8px;align-content:center;align-items:center;justify-self:center;min-width:0;min-height:0;width:100%;max-width:calc(var(--draft-cols,3)*168px + (var(--draft-cols,3) - 1)*8px);margin:0}
+.ow-manuscript-tile{margin:0;min-width:0;aspect-ratio:3/4;overflow:hidden;background:transparent;position:relative;cursor:default}
+.ow-manuscript-tile img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .ow-manuscript-tile.missing img{display:none}
 .ow-manuscript-tile.missing .ow-missing{display:block;font-size:9px;padding:4px}
 .ow-media-video{cursor:default}
@@ -139,9 +142,13 @@ body.ow-page{min-width:0;overflow-x:hidden;background:var(--bg,#100c19);color:va
 </section>
 <section class="project-card" aria-labelledby="ow-drafts">
 <h2 class="project-title" id="ow-drafts">Creative Process — Handwritten Manuscripts</h2>
+<div class="ow-manuscript-layout">
+<div class="ow-manuscript-intro">
 <p class="ow-lead">The story was developed in Chinese by hand before being translated into a digital, bilingual reading experience. The collection documents the process of writing and revision.</p>
-<div class="ow-manuscripts" id="ow-manuscripts"></div>
 <p class="ow-note">Original Chinese writing and manuscript documentation by Jiuzhen (Sise) Deng.</p>
+</div>
+<div class="ow-manuscripts" id="ow-manuscripts" aria-label="Handwritten Chinese manuscript contact sheet"></div>
+</div>
 </section>
 <section class="project-card" aria-labelledby="ow-time">
 <h2 class="project-title" id="ow-time">Designing Temporality — 22 Minutes</h2>
@@ -218,7 +225,9 @@ function draftTile(n){
   return tile;
 }
 function fillDraftGrid(grid,start){
-  for(let n=start;n<Math.min(start+DRAFTS_PER_CARD,DRAFT_COUNT+1);n++)grid.append(draftTile(n));
+  const count=Math.min(DRAFTS_PER_CARD,DRAFT_COUNT-start+1);
+  grid.style.setProperty('--draft-cols',String(Math.max(1,Math.ceil(count/2))));
+  for(let n=start;n<start+count;n++)grid.append(draftTile(n));
 }
 fillDraftGrid(initial,1);
 let previous=initial.closest('section');
@@ -228,7 +237,10 @@ for(let start=DRAFTS_PER_CARD+1;start<=DRAFT_COUNT;start+=DRAFTS_PER_CARD){
   title.id=`ow-drafts-${start}`; title.textContent='Creative Process — Manuscripts (continued)';
   section.setAttribute('aria-labelledby',title.id);
   const grid=document.createElement('div'); grid.className='ow-manuscripts';
-  fillDraftGrid(grid,start); section.append(title,grid); previous.after(section); previous=section;
+  const layout=document.createElement('div'); layout.className='ow-manuscript-layout';
+  const intro=document.createElement('div'); intro.className='ow-manuscript-intro';
+  const note=document.createElement('p'); note.className='ow-lead'; note.textContent='Continued documentation of the original handwritten Chinese draft.';
+  intro.append(note); fillDraftGrid(grid,start); layout.append(intro,grid); section.append(title,layout); previous.after(section); previous=section;
 }
 const dialog=document.getElementById('ow-lightbox'),large=document.getElementById('ow-dialog-img'),heading=document.getElementById('ow-dialog-title'),caption=document.getElementById('ow-dialog-caption');let opener=null;
 // Choose the correct element from the filename, rather than treating all media as images.
