@@ -86,7 +86,7 @@ body.ow-page{min-width:0;overflow-x:hidden;background:var(--bg,#100c19);color:va
 .ow-dialog .ow-doc{display:block;width:100%;height:70vh;border:0;background:#fff}
 @media(max-width:560px){.ow-page .nav-inner{overflow-x:auto;gap:16px;white-space:nowrap;scrollbar-width:none}.ow-page .project-topbar{padding:8px 12px;grid-template-columns:1fr auto}.ow-page .project-center{justify-self:end}.ow-page .project-topbar .button{font-size:12px;padding:8px 10px}.ow-page .coin-ui{right:10px;padding:6px 10px;font-size:12px}.ow-page main.project-container{padding:82px 12px 48px;gap:28px}}
 @media(prefers-reduced-motion:reduce){.ow-image img{transition:none}}
-/* When JavaScript is unavailable, preserve readable cards. */
+
 .ow-page main.project-container>section.project-card{height:auto;min-height:0;aspect-ratio:auto;overflow:visible}
 
 .ow-route{display:flex;flex-direction:column;gap:6px;align-items:stretch;justify-content:center}
@@ -173,7 +173,7 @@ body.ow-page{min-width:0;overflow-x:hidden;background:var(--bg,#100c19);color:va
 <section class="project-card" aria-labelledby="ow-interface">
 <h2 class="project-title" id="ow-interface">From Manuscript to Interface</h2>
 <p class="ow-lead">A text-centered reading interface preserves the original Chinese narrative while making it accessible in English.</p>
-<div class="ow-grid fill"><div class="ow-stack"><figure class="ow-figure" style="--image-height:200px" data-file="Outer_Wilds_Web_English.png" data-title="Bilingual reading" data-caption="Switch between Chinese and English without deliberately restarting the loop."></figure><figure class="ow-figure" style="--image-height:200px" data-file="Outer_Wilds_Web_Citation.mov" data-title="Interactive references" data-caption="Select a superscript to reveal its literary or theoretical source in a dismissible dialog."></figure></div><div class="ow-stack"><div><h3>Language &amp; Translation</h3><p>The original Chinese writing is retained alongside its English translation. The interface attempts to preserve the reading position across language changes. English translation by ChatGPT, OpenAI.</p></div><div><h3>Literary Intertextuality</h3><p>Chinese poetry, literary allusions, course readings and other cultural references are incorporated into the protagonist's reflection. Source dialogs make these references available without turning the narrative into an academic essay.</p></div><div><h3>Reading Environment</h3><p>A restrained, dark visual environment foregrounds the text and the passage of time.</p></div></div></div>
+<div class="ow-grid fill"><div class="ow-stack"><figure class="ow-figure" style="--image-height:200px" data-file="Outer_Wilds_Web_English.png" data-title="Bilingual reading" data-caption="Switch between Chinese and English without deliberately restarting the loop."></figure><figure class="ow-figure" style="--image-height:200px" data-file="Outer_Wilds_Web_Citation.mov" data-title="Interactive references" data-caption="Select a superscript to reveal its literary or theoretical source in a dismissible dialog."></figure></div><div class="ow-stack"><div><h3>Language &amp; Translation</h3><p>The original Chinese writing is retained alongside its English translation. The interface attempts to preserve the reading position across language changes. English translation by ChatGPT, OpenAI.</p><div class="ow-actions"><a class="ow-link secondary" href="../assets/Outer_Wilds_English_Translation_Conversation.pdf" target="_blank" rel="noopener">View the translation conversation (PDF) ↗</a></div></div><div><h3>Literary Intertextuality</h3><p>Chinese poetry, literary allusions, course readings and other cultural references are incorporated into the protagonist's reflection. Source dialogs make these references available without turning the narrative into an academic essay.</p></div><div><h3>Reading Environment</h3><p>A restrained, dark visual environment foregrounds the text and the passage of time.</p></div></div></div>
 </section>
 <section class="project-card ow-warm" aria-labelledby="ow-gathering">
 <h2 class="project-title" id="ow-gathering">Gathering Beyond Existence</h2>
@@ -204,7 +204,7 @@ body.ow-page{min-width:0;overflow-x:hidden;background:var(--bg,#100c19);color:va
 <dialog class="ow-dialog" id="ow-lightbox" aria-labelledby="ow-dialog-title"><div class="ow-dialog-head"><h2 id="ow-dialog-title">Image</h2><button class="ow-close" type="button" aria-label="Close image">×</button></div><img id="ow-dialog-img" alt=""><p id="ow-dialog-caption"></p></dialog>
 <script>
 (()=>{'use strict';
-// Update this number to the total number of manuscript photos (12 per card).
+
 const DRAFT_COUNT = 6;
 const DRAFTS_PER_CARD = 12;
 const ASSETS='../assets/';
@@ -243,7 +243,7 @@ for(let start=DRAFTS_PER_CARD+1;start<=DRAFT_COUNT;start+=DRAFTS_PER_CARD){
   intro.append(note); fillDraftGrid(grid,start); layout.append(intro,grid); section.append(title,layout); previous.after(section); previous=section;
 }
 const dialog=document.getElementById('ow-lightbox'),large=document.getElementById('ow-dialog-img'),heading=document.getElementById('ow-dialog-title'),caption=document.getElementById('ow-dialog-caption');let opener=null;
-// Choose the correct element from the filename, rather than treating all media as images.
+
 function renderFigure(figure){
   const {file,title,caption:description}=figure.dataset;
   const cap=document.createElement('figcaption');
