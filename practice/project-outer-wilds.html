@@ -49,9 +49,14 @@ body.ow-page{min-width:0;overflow-x:hidden;background:var(--bg,#100c19);color:va
 .ow-page .ow-figure figcaption{font-size:13px;line-height:1.45;color:var(--text-dim,#bdb4cd);margin-top:8px}
 .ow-figure figcaption strong{display:block;color:#f3efff;font-size:15px;margin-bottom:3px}
 .ow-hero-image{--image-height:300px}
-.ow-manuscripts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-content:center;min-height:0;flex:1 1 0}
-.ow-manuscripts .ow-image{--image-height:178px;background:#11101a}
-.ow-manuscripts .ow-figure figcaption{margin-top:5px}
+.ow-manuscripts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;align-content:center;align-items:center;min-height:0;flex:1 1 0;width:100%;max-width:690px!important;margin-inline:auto!important}
+.ow-manuscript-tile{margin:0;min-width:0;aspect-ratio:3/4;overflow:hidden;background:#15131a;position:relative}
+.ow-manuscript-tile img{display:block;width:100%;height:100%;object-fit:cover;filter:blur(1.5px);transform:scale(1.035);pointer-events:none;user-select:none}
+.ow-manuscript-tile.missing img{display:none}
+.ow-manuscript-tile.missing .ow-missing{display:block;font-size:9px;padding:4px}
+.ow-media-video{cursor:default}
+.ow-media-video video{display:block;width:100%;height:100%;object-fit:contain;background:#090b13}
+.ow-media-video.missing video{display:none}
 .ow-compact-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;align-content:center;flex:1 1 0;min-height:0}
 .ow-compact-gallery .ow-image{--image-height:180px}
 .ow-clock-diagram{padding:20px;border:1px solid #ffffff25;border-radius:14px;background:#080b12;display:flex;flex-direction:column;gap:19px}
@@ -134,7 +139,7 @@ body.ow-page{min-width:0;overflow-x:hidden;background:var(--bg,#100c19);color:va
 </section>
 <section class="project-card" aria-labelledby="ow-drafts">
 <h2 class="project-title" id="ow-drafts">Creative Process — Handwritten Manuscripts</h2>
-<p class="ow-lead">The story was developed in Chinese by hand before being translated into a digital, bilingual reading experience. Select a page to view it in full.</p>
+<p class="ow-lead">The story was developed in Chinese by hand before being translated into a digital, bilingual reading experience. The collection documents the process of writing and revision.</p>
 <div class="ow-manuscripts" id="ow-manuscripts"></div>
 <p class="ow-note">Original Chinese writing and manuscript documentation by Jiuzhen (Sise) Deng.</p>
 </section>
@@ -161,7 +166,7 @@ body.ow-page{min-width:0;overflow-x:hidden;background:var(--bg,#100c19);color:va
 <section class="project-card" aria-labelledby="ow-interface">
 <h2 class="project-title" id="ow-interface">From Manuscript to Interface</h2>
 <p class="ow-lead">A text-centered reading interface preserves the original Chinese narrative while making it accessible in English.</p>
-<div class="ow-grid fill"><div class="ow-stack"><figure class="ow-figure" style="--image-height:200px" data-file="Outer_Wilds_Web_English.png" data-title="Bilingual reading" data-caption="Switch between Chinese and English without deliberately restarting the loop."></figure><figure class="ow-figure" style="--image-height:200px" data-file="Outer_Wilds_Web_Citation.mov" data-title="Interactive references" data-caption="Select a superscript to reveal its literary or theoretical source in a dismissible dialog."></figure></div><div class="ow-stack"><div><h3>Language &amp; Translation</h3><p>The original Chinese writing is retained alongside an English translation assisted by G (ChatGPT, OpenAI). The interface attempts to preserve the reading position across language changes.</p></div><div><h3>Literary Intertextuality</h3><p>Chinese poetry, literary allusions, course readings and other cultural references are incorporated into the protagonist's reflection. Source dialogs make these references available without turning the narrative into an academic essay.</p></div><div><h3>Reading Environment</h3><p>A restrained, dark visual environment foregrounds the text and the passage of time.</p></div></div></div>
+<div class="ow-grid fill"><div class="ow-stack"><figure class="ow-figure" style="--image-height:200px" data-file="Outer_Wilds_Web_English.png" data-title="Bilingual reading" data-caption="Switch between Chinese and English without deliberately restarting the loop."></figure><figure class="ow-figure" style="--image-height:200px" data-file="Outer_Wilds_Web_Citation.mov" data-title="Interactive references" data-caption="Select a superscript to reveal its literary or theoretical source in a dismissible dialog."></figure></div><div class="ow-stack"><div><h3>Language &amp; Translation</h3><p>The original Chinese writing is retained alongside its English translation. The interface attempts to preserve the reading position across language changes. English translation by ChatGPT, OpenAI.</p></div><div><h3>Literary Intertextuality</h3><p>Chinese poetry, literary allusions, course readings and other cultural references are incorporated into the protagonist's reflection. Source dialogs make these references available without turning the narrative into an academic essay.</p></div><div><h3>Reading Environment</h3><p>A restrained, dark visual environment foregrounds the text and the passage of time.</p></div></div></div>
 </section>
 <section class="project-card ow-warm" aria-labelledby="ow-gathering">
 <h2 class="project-title" id="ow-gathering">Gathering Beyond Existence</h2>
@@ -173,7 +178,7 @@ body.ow-page{min-width:0;overflow-x:hidden;background:var(--bg,#100c19);color:va
 <section class="project-card" aria-labelledby="ow-outcome">
 <h2 class="project-title" id="ow-outcome">Final Outcome &amp; Reflection</h2>
 <div class="ow-grid hero fill"><div class="ow-panel ow-final-panel"><p class="ow-eyebrow">A Gameful Reading Experience</p><h3>From repetition to gathering</h3><div class="ow-route"><div><strong>Play</strong><small>Explore and encounter</small></div><span class="ow-route-arrow" aria-hidden="true">↓</span><div><strong>Write</strong><small>Reflect and reimagine</small></div><span class="ow-route-arrow" aria-hidden="true">↓</span><div><strong>Read</strong><small>Experience time and its disappearance</small></div></div></div><div class="ow-stack"><h3>Gameful Boundary of Non-existence</h3><p>I use this term to describe a space of experience in which a player encounters the extinction of a world without immediately losing the affective relationships formed within it.</p><p>The project asks how witnessing, memory and encounters across civilizations can make meaning even when the continuity of existence is no longer possible.</p><div class="ow-actions"><a class="ow-link" href="../assets/Outer_Wilds_FanFiction_index.html" target="_blank" rel="noopener">Read the story ↗</a><a class="ow-link secondary" href="../assets/Outer_Wilds_Rationale.pdf" target="_blank" rel="noopener">Read the rationale ↗</a></div><p class="ow-spoiler">Both works contain major spoilers for the game and its DLC.</p></div></div>
-<p class="ow-credit">Jiuzhen (Sise) Deng · Sad Planets, Fall 2026 · Professors Dominic Pettman and Eugene Thacker · Original Chinese writing, concept and interaction design by the author; English story translation assisted by G (ChatGPT, OpenAI). Based on <em>Outer Wilds</em> (2019) and <em>Echoes of the Eye</em> (2021), developed by Mobius Digital and published by Annapurna Interactive. Unofficial fan work.</p>
+<p class="ow-credit">Jiuzhen (Sise) Deng · Sad Planets, Fall 2026 · Professors Dominic Pettman and Eugene Thacker · Original Chinese writing, concept and interaction design by the author. English translation by ChatGPT, OpenAI. Based on <em>Outer Wilds</em> (2019) and <em>Echoes of the Eye</em> (2021), developed by Mobius Digital and published by Annapurna Interactive. Unofficial fan work.</p>
 </section>
 <section class="project-card" aria-labelledby="ow-sources">
 <h2 class="project-title" id="ow-sources">Works Cited</h2>
@@ -186,23 +191,87 @@ body.ow-page{min-width:0;overflow-x:hidden;background:var(--bg,#100c19);color:va
 <p><em>Outer Wilds: Echoes of the Eye.</em> Developed by Mobius Digital, Annapurna Interactive, 2021.</p>
 <p>Pearce, Celia, and Artemesia. <em>Communities of Play: Emergent Cultures in Multiplayer Games and Virtual Worlds.</em> MIT Press, 2009.</p>
 </div>
-<p class="ow-credit">Visual documentation: screenshots of my interactive reading website, my handwritten drafts, and my implementation code. Diagrams are original visualizations of the project’s narrative and interaction design. No in-game screenshots are used on this page.</p>
+<p class="ow-credit">Visual documentation: screenshots and screen recordings of my interactive reading website, my handwritten drafts, and my implementation code. Diagrams are original visualizations of the project’s narrative and interaction design. No in-game screenshots are used on this page.</p>
 </section>
 </main>
 <dialog class="ow-dialog" id="ow-lightbox" aria-labelledby="ow-dialog-title"><div class="ow-dialog-head"><h2 id="ow-dialog-title">Image</h2><button class="ow-close" type="button" aria-label="Close image">×</button></div><img id="ow-dialog-img" alt=""><p id="ow-dialog-caption"></p></dialog>
 <script>
 (()=>{'use strict';
-// Update this number to the total number of manuscript photos (1–6 per card).
+// Update this number to the total number of manuscript photos (12 per card).
 const DRAFT_COUNT = 6;
+const DRAFTS_PER_CARD = 12;
 const ASSETS='../assets/';
 const root=document.querySelector('main.project-container');
 const initial=document.getElementById('ow-manuscripts');
-function draftFigure(n){const f=document.createElement('figure');f.className='ow-figure';f.dataset.file=`Outer_Wilds_Draft_${String(n).padStart(2,'0')}.jpg`;f.dataset.title=`Manuscript · ${String(n).padStart(2,'0')}`;f.dataset.caption='Original handwritten Chinese draft.';return f;}
-for(let n=1;n<=Math.min(DRAFT_COUNT,6);n++)initial.append(draftFigure(n));
+function draftTile(n){
+  const number=String(n).padStart(2,'0');
+  const tile=document.createElement('figure');
+  tile.className='ow-manuscript-tile';
+  const img=document.createElement('img');
+  img.alt=`Handwritten Chinese manuscript ${number}`;
+  img.loading='lazy'; img.decoding='async'; img.draggable=false;
+  const fallback=document.createElement('span');
+  fallback.className='ow-missing'; fallback.textContent=`Draft ${number} pending`;
+  img.addEventListener('error',()=>tile.classList.add('missing'));
+  tile.append(img,fallback);
+  img.src=`${ASSETS}Outer_Wilds_Draft_${number}.jpg`;
+  return tile;
+}
+function fillDraftGrid(grid,start){
+  for(let n=start;n<Math.min(start+DRAFTS_PER_CARD,DRAFT_COUNT+1);n++)grid.append(draftTile(n));
+}
+fillDraftGrid(initial,1);
 let previous=initial.closest('section');
-for(let start=7;start<=DRAFT_COUNT;start+=6){const section=document.createElement('section');section.className='project-card';const title=document.createElement('h2');title.className='project-title';title.id=`ow-drafts-${start}`;title.textContent='Creative Process — Manuscripts (continued)';section.setAttribute('aria-labelledby',title.id);const grid=document.createElement('div');grid.className='ow-manuscripts';for(let n=start;n<Math.min(start+6,DRAFT_COUNT+1);n++)grid.append(draftFigure(n));section.append(title,grid);previous.after(section);previous=section;}
+for(let start=DRAFTS_PER_CARD+1;start<=DRAFT_COUNT;start+=DRAFTS_PER_CARD){
+  const section=document.createElement('section'); section.className='project-card';
+  const title=document.createElement('h2'); title.className='project-title';
+  title.id=`ow-drafts-${start}`; title.textContent='Creative Process — Manuscripts (continued)';
+  section.setAttribute('aria-labelledby',title.id);
+  const grid=document.createElement('div'); grid.className='ow-manuscripts';
+  fillDraftGrid(grid,start); section.append(title,grid); previous.after(section); previous=section;
+}
 const dialog=document.getElementById('ow-lightbox'),large=document.getElementById('ow-dialog-img'),heading=document.getElementById('ow-dialog-title'),caption=document.getElementById('ow-dialog-caption');let opener=null;
-function renderFigure(figure){const {file,title,caption:description}=figure.dataset;const button=document.createElement('button');button.type='button';button.className='ow-image';button.setAttribute('aria-label',`Enlarge ${title}`);const img=document.createElement('img');img.alt=title;img.decoding='async';const fallback=document.createElement('span');fallback.className='ow-missing';fallback.textContent=`Image pending: ${file}`;const cap=document.createElement('figcaption');const strong=document.createElement('strong');strong.textContent=title;cap.append(strong,document.createTextNode(description));button.append(img,fallback);figure.append(button,cap);img.addEventListener('error',()=>{button.classList.add('missing');button.disabled=true;button.setAttribute('aria-label',`Image pending: ${file}`);});button.addEventListener('click',()=>{if(button.disabled)return;opener=button;heading.textContent=title;caption.textContent=description;large.alt=title;large.src=ASSETS+file;if(typeof dialog.showModal==='function'){dialog.showModal();dialog.querySelector('button').focus();}else window.open(ASSETS+file,'_blank','noopener');});img.src=ASSETS+file;}
+// Choose the correct element from the filename, rather than treating all media as images.
+function renderFigure(figure){
+  const {file,title,caption:description}=figure.dataset;
+  const cap=document.createElement('figcaption');
+  const strong=document.createElement('strong'); strong.textContent=title;
+  cap.append(strong,document.createTextNode(description||''));
+  const fallback=document.createElement('span'); fallback.className='ow-missing';
+  if(/\.(mov|mp4|m4v|webm|ogv)$/i.test(file)){
+    const frame=document.createElement('div'); frame.className='ow-image ow-media-video';
+    const video=document.createElement('video');
+    video.autoplay=true; video.muted=true; video.defaultMuted=true;
+    video.loop=true; video.playsInline=true; video.controls=true; video.preload='metadata';
+    video.setAttribute('muted',''); video.setAttribute('playsinline','');
+    video.setAttribute('aria-label',title);
+    // Try the existing MOV first, then an optional H.264 MP4 with the same basename.
+    const files=/\.mov$/i.test(file)?[file,file.replace(/\.mov$/i,'.mp4')]:[file];
+    let index=0;
+    fallback.textContent=`Video unavailable: ${file}. If needed, export an H.264 MP4 with the same filename stem.`;
+    video.addEventListener('error',()=>{
+      if(index+1<files.length){video.src=ASSETS+files[++index];video.load();}
+      else frame.classList.add('missing');
+    });
+    video.addEventListener('loadeddata',()=>{frame.classList.remove('missing');video.play().catch(()=>{});});
+    frame.append(video,fallback); figure.append(frame,cap);
+    video.src=ASSETS+files[index];
+    return;
+  }
+  const button=document.createElement('button'); button.type='button'; button.className='ow-image';
+  button.setAttribute('aria-label',`Enlarge ${title}`);
+  const img=document.createElement('img'); img.alt=title; img.decoding='async';
+  fallback.textContent=`Image pending: ${file}`;
+  button.append(img,fallback); figure.append(button,cap);
+  img.addEventListener('error',()=>{button.classList.add('missing');button.disabled=true;button.setAttribute('aria-label',`Image pending: ${file}`);});
+  button.addEventListener('click',()=>{
+    if(button.disabled)return;
+    opener=button;heading.textContent=title;caption.textContent=description;large.alt=title;large.src=ASSETS+file;
+    if(typeof dialog.showModal==='function'){dialog.showModal();dialog.querySelector('button').focus();}
+    else window.open(ASSETS+file,'_blank','noopener');
+  });
+  img.src=ASSETS+file;
+}
 root.querySelectorAll('figure[data-file]').forEach(renderFigure);
 dialog.querySelector('.ow-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});dialog.addEventListener('close',()=>{large.removeAttribute('src');if(opener&&opener.isConnected)opener.focus();});
 })();
