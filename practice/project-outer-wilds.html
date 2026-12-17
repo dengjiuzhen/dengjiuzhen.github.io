@@ -98,9 +98,22 @@ body.ow-page{min-width:0;overflow-x:hidden;background:var(--bg,#100c19);color:va
 .ow-campfire-diagram .ow-clock-value:last-of-type{color:#efbd88}
 .ow-campfire-diagram{border-color:#e7b57942}
 .ow-final-panel{display:flex;flex-direction:column;gap:12px}
-.ow-works{display:flex;flex-direction:column;gap:15px;flex:1;justify-content:center}
-.ow-page .ow-works p{font-size:16px;line-height:1.5;padding-left:20px;text-indent:-20px}
-.ow-works a{color:var(--blue-accent,#a7b1ff);overflow-wrap:anywhere}
+/* Fit the longer translation paragraph within the existing 17:11 slide. */
+.ow-page .project-card.ow-interface-card{gap:14px}
+.ow-page .ow-interface-card .ow-lead{font-size:18px!important;line-height:1.45!important}
+.ow-page .ow-interface-card .ow-interface-grid{
+  grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);
+  gap:24px;
+  align-items:start;
+}
+.ow-page .ow-interface-card .ow-stack{gap:12px}
+.ow-page .ow-interface-card .ow-stack p{font-size:16px;line-height:1.48}
+.ow-page .ow-interface-card .ow-stack h3{font-size:20px;margin-bottom:6px}
+.ow-page .ow-interface-card .ow-actions{margin-top:8px}
+.ow-page .ow-interface-card .ow-link{font-size:14px;padding:9px 12px}
+.ow-page .ow-credit a{color:var(--blue-accent,#a7b1ff);overflow-wrap:anywhere}
+.ow-page .ow-final-credit{display:flex;flex-direction:column;gap:6px}
+.ow-page .ow-final-credit p{font-size:13px!important;line-height:1.5!important;color:var(--text-dim,#bdb4cd)}
 </style>
 </head>
 <body class="ow-page">
@@ -129,7 +142,7 @@ body.ow-page{min-width:0;overflow-x:hidden;background:var(--bg,#100c19);color:va
 <article class="ow-panel"><p class="ow-number">03 / EXPERIENTIAL</p><h3>Experiential Boundary</h3><p>Drawing on the porous magic circle (Pearce and Artemesia), I consider how the game world's rules and relationships affect me as a player living beyond the game.</p></article>
 </div>
 <p class="ow-reflection">These three gameful boundaries converge in the final campfire scene.</p>
-<p class="ow-note">Game references: <em>Outer Wilds</em> (2019) and <em>Echoes of the Eye</em> (2021). See Works Cited for the theoretical sources.</p>
+<p class="ow-credit">Game references: <em>Outer Wilds</em> (2019) and <em>Echoes of the Eye</em> (2021). The full bibliography is included in the <a href="../assets/Outer_Wilds_Rationale.pdf" target="_blank" rel="noopener">accompanying critical rationale</a>. Literary sources quoted in the story are documented in its interactive notes.</p>
 </section>
 <section class="project-card" aria-labelledby="ow-narrative">
 <h2 class="project-title" id="ow-narrative">Narrative Development — From Play to Writing</h2>
@@ -170,10 +183,10 @@ body.ow-page{min-width:0;overflow-x:hidden;background:var(--bg,#100c19);color:va
 </div>
 <p class="ow-note">Time cannot be manually paused. Reading progression and temporal progression are distinct systems.</p>
 </section>
-<section class="project-card" aria-labelledby="ow-interface">
+<section class="project-card ow-interface-card" aria-labelledby="ow-interface">
 <h2 class="project-title" id="ow-interface">From Manuscript to Interface</h2>
 <p class="ow-lead">A text-centered reading interface preserves the original Chinese narrative while making it accessible in English.</p>
-<div class="ow-grid fill"><div class="ow-stack"><figure class="ow-figure" style="--image-height:200px" data-file="Outer_Wilds_Web_English.png" data-title="Bilingual reading" data-caption="Switch between Chinese and English without deliberately restarting the loop."></figure><figure class="ow-figure" style="--image-height:200px" data-file="Outer_Wilds_Web_Citation.mov" data-title="Interactive references" data-caption="Select a superscript to reveal its literary or theoretical source in a dismissible dialog."></figure></div><div class="ow-stack"><div><h3>Language &amp; Translation</h3><p>The original Chinese text is presented alongside its English translation by ChatGPT (OpenAI). The interface attempts to preserve the reader’s position when switching between languages. The use of machine learning for translation through a large language model also echoes the protagonist’s reliance on a translation device to decipher the written traces of an alien civilization’s past in Outer Wilds, resonating with the project’s exploration of planetary alienness and technological mediation.</p><div class="ow-actions"><a class="ow-link secondary" href="../assets/Outer_Wilds_English_Translation_Conversation.pdf" target="_blank" rel="noopener">View the translation conversation (PDF) ↗</a></div></div><div><h3>Literary Intertextuality</h3><p>Chinese poetry, literary allusions, course readings and other cultural references are incorporated into the protagonist's reflection. Source dialogs make these references available without turning the narrative into an academic essay.</p></div><div><h3>Reading Environment</h3><p>A restrained, dark visual environment foregrounds the text and the passage of time.</p></div></div></div>
+<div class="ow-grid fill ow-interface-grid"><div class="ow-stack"><figure class="ow-figure" style="--image-height:180px" data-file="Outer_Wilds_Web_English.png" data-title="Bilingual reading" data-caption="Switch between Chinese and English without deliberately restarting the loop."></figure><figure class="ow-figure" style="--image-height:180px" data-file="Outer_Wilds_Web_Citation.mov" data-title="Interactive references" data-caption="Select a superscript to reveal its literary or theoretical source in a dismissible dialog."></figure></div><div class="ow-stack"><div><h3>Language &amp; Translation</h3><p>The original Chinese text is presented alongside its English translation by ChatGPT (OpenAI). The interface attempts to preserve the reader’s position when switching between languages. The use of machine learning for translation through a large language model also echoes the protagonist’s reliance on a translation device to decipher the written traces of an alien civilization’s past in <em>Outer Wilds</em>, resonating with the project’s exploration of planetary alienness and technological mediation.</p><div class="ow-actions"><a class="ow-link secondary" href="../assets/Outer_Wilds_English_Translation_Conversation.pdf" target="_blank" rel="noopener">View the translation conversation (PDF) ↗</a></div></div><div><h3>Literary Intertextuality</h3><p>Chinese poetry, literary allusions, course readings and other cultural references are incorporated into the protagonist's reflection. Source dialogs make these references available without turning the narrative into an academic essay.</p></div><div><h3>Reading Environment</h3><p>A restrained, dark visual environment foregrounds the text and the passage of time.</p></div></div></div>
 </section>
 <section class="project-card ow-warm" aria-labelledby="ow-gathering">
 <h2 class="project-title" id="ow-gathering">Gathering Beyond Existence</h2>
@@ -185,20 +198,10 @@ body.ow-page{min-width:0;overflow-x:hidden;background:var(--bg,#100c19);color:va
 <section class="project-card" aria-labelledby="ow-outcome">
 <h2 class="project-title" id="ow-outcome">Final Outcome &amp; Reflection</h2>
 <div class="ow-grid hero fill"><div class="ow-panel ow-final-panel"><p class="ow-eyebrow">A Gameful Reading Experience</p><h3>From repetition to gathering</h3><div class="ow-route"><div><strong>Play</strong><small>Explore and encounter</small></div><span class="ow-route-arrow" aria-hidden="true">↓</span><div><strong>Write</strong><small>Reflect and reimagine</small></div><span class="ow-route-arrow" aria-hidden="true">↓</span><div><strong>Read</strong><small>Experience time and its disappearance</small></div></div></div><div class="ow-stack"><h3>Gameful Boundary of Non-existence</h3><p>I use this term to describe a space of experience in which a player encounters the extinction of a world without immediately losing the affective relationships formed within it.</p><p>The project asks how witnessing, memory and encounters across civilizations can make meaning even when the continuity of existence is no longer possible.</p><div class="ow-actions"><a class="ow-link" href="../assets/Outer_Wilds_FanFiction_index.html" target="_blank" rel="noopener">Read the story ↗</a><a class="ow-link secondary" href="../assets/Outer_Wilds_Rationale.pdf" target="_blank" rel="noopener">Read the rationale ↗</a></div><p class="ow-spoiler">Both works contain major spoilers for the game and its DLC.</p></div></div>
-<p class="ow-credit">Jiuzhen (Sise) Deng · Sad Planets, Fall 2026 · Professors Dominic Pettman and Eugene Thacker · Original Chinese writing, concept and interaction design by the author. English translation by ChatGPT, OpenAI. Based on <em>Outer Wilds</em> (2019) and <em>Echoes of the Eye</em> (2021), developed by Mobius Digital and published by Annapurna Interactive. Unofficial fan work.</p>
-</section>
-<section class="project-card" aria-labelledby="ow-sources">
-<h2 class="project-title" id="ow-sources">Works Cited</h2>
-<p class="ow-small">References from the accompanying critical rationale. Literary sources quoted within the story are documented separately through its interactive notes.</p>
-<div class="ow-works">
-<p>Blackwood, Algernon. <em>The Willows.</em> 1907. Project Gutenberg, 2004, <a href="https://www.gutenberg.org/ebooks/11438" target="_blank" rel="noopener">www.gutenberg.org/ebooks/11438</a>.</p>
-<p>Forster, E. M. “The Machine Stops.” <em>The Oxford and Cambridge Review</em>, Nov. 1909.</p>
-<p>Konior, Bogna. <em>The Dark Forest Theory of the Internet.</em> Flugschriften, 2020.</p>
-<p><em>Outer Wilds.</em> Developed by Mobius Digital, Annapurna Interactive, 2019.</p>
-<p><em>Outer Wilds: Echoes of the Eye.</em> Developed by Mobius Digital, Annapurna Interactive, 2021.</p>
-<p>Pearce, Celia, and Artemesia. <em>Communities of Play: Emergent Cultures in Multiplayer Games and Virtual Worlds.</em> MIT Press, 2009.</p>
-</div>
-<p class="ow-credit">Visual documentation: screenshots and screen recordings of my interactive reading website, my handwritten drafts, and my implementation code. Diagrams are original visualizations of the project’s narrative and interaction design. No in-game screenshots are used on this page.</p>
+<footer class="ow-credit ow-final-credit">
+<p>Jiuzhen (Sise) Deng · Sad Planets, Fall 2026 · Professors Dominic Pettman and Eugene Thacker · Original Chinese writing, concept and interaction design by the author. English translation by ChatGPT, OpenAI. Based on <em>Outer Wilds</em> (2019) and <em>Echoes of the Eye</em> (2021), developed by Mobius Digital and published by Annapurna Interactive. Unofficial fan work.</p>
+<p>Visual documentation: screenshots and screen recordings of my interactive reading website, my handwritten drafts, and my implementation code. Diagrams are original visualizations of the project’s narrative and interaction design. No in-game screenshots are used on this page.</p>
+</footer>
 </section>
 </main>
 <dialog class="ow-dialog" id="ow-lightbox" aria-labelledby="ow-dialog-title"><div class="ow-dialog-head"><h2 id="ow-dialog-title">Image</h2><button class="ow-close" type="button" aria-label="Close image">×</button></div><img id="ow-dialog-img" alt=""><p id="ow-dialog-caption"></p></dialog>
